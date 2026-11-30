@@ -271,6 +271,23 @@ header{background:#fff}
 .review-footnote{font-size:.84rem;line-height:1.6;color:#5b7181;margin:20px 0 0}
 @media(max-width:720px){.review-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.review-decision-grid{grid-template-columns:1fr}.review-field-block{overflow:auto}.review-field-block table{min-width:550px}}
 @media(max-width:470px){.review-totals{grid-template-columns:1fr}.review-actions .btn{width:100%;text-align:center;justify-content:center}.review-actions label{width:100%}}
+
+/* Bouwblok F – demonstratie van rolgescheiden redactionele workflow */
+.wf-demo-banner{margin:0 0 22px;display:grid;grid-template-columns:auto minmax(0,1fr) 230px;gap:15px;align-items:start;background:#e8f5fb;border:1px solid #c5dfeb;border-radius:15px;padding:20px}
+.wf-demo-banner>span{font-size:1.55rem}.wf-demo-banner strong{color:#164d6b}.wf-demo-banner p{color:#42697a;font-size:.88rem;line-height:1.6;margin:5px 0 0}.wf-demo-banner label{color:#19546f;font-weight:770;font-size:.88rem;display:grid;gap:7px}.wf-demo-banner select{width:100%;border:1px solid #a6c6d6;padding:11px;background:#fff;color:#16455f;border-radius:9px}
+.wf-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0}.wf-stage{display:flex;align-items:center;gap:8px;padding:13px 10px;border:1px solid #d5e5ed;background:#f8fbfd;border-radius:12px;color:#62798a;font-size:.84rem;font-weight:740}
+.wf-stage strong{background:#e8f1f5;color:#587486;border-radius:100px;display:grid;place-items:center;width:25px;height:25px;flex-shrink:0}.wf-stage.is-done{background:#e7f5eb;border-color:#b9dcc5;color:#285d42}.wf-stage.is-done strong{background:#25744f;color:#fff}.wf-stage.is-current{background:#e8f5fc;border-color:#7db9d8;color:#115d84}.wf-stage.is-current strong{background:#147fb4;color:#fff}
+.wf-review-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;color:#154e6b}.wf-status-label{border-radius:8px;background:#edf5fa;font-size:.8rem;padding:7px 10px;color:#416a7e}
+.wf-text-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.wf-text-box{border:1px solid #d7e5ed;border-radius:13px;padding:20px;background:#fff;min-height:145px}.wf-text-box span{font-size:.78rem;color:#537384;display:block;font-weight:780}.wf-text-box p{color:#284e65;margin:10px 0 0;font-size:.96rem;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.wf-review-actions,.wf-editor-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.wf-review-actions .btn:disabled,.wf-editor-actions .btn:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.4)}
+.wf-message{margin-top:14px;padding:13px 15px;background:#eff7fb;border-left:3px solid #168fd1;color:#2e6079;line-height:1.55;font-size:.89rem;border-radius:5px}
+.wf-message[data-tone="warn"]{background:#fff5e3;border-color:#cc862c;color:#72501e}.wf-message[data-tone="good"]{background:#ecf8ee;border-color:#398451;color:#265939}
+.wf-history{margin-top:25px}.wf-history h4{color:#184f6a;margin:0 0 10px}.wf-history ol{margin:0;padding:16px 16px 16px 35px;background:#f7fbfd;border:1px solid #dce8ee;border-radius:11px}
+.wf-history li{margin:6px 0;color:#446579;font-size:.88rem;line-height:1.55}
+.wf-process-note{padding:18px;border:1px solid #d8e6ec;background:#f2f8fb;border-radius:12px;margin-top:22px}.wf-process-note strong{color:#174f6c}.wf-process-note p{color:#506c7a;font-size:.88rem;line-height:1.55;margin:5px 0 0}
+@media(max-width:850px){.wf-demo-banner{grid-template-columns:auto minmax(0,1fr)}.wf-demo-banner label{grid-column:2}.wf-text-grid{grid-template-columns:1fr}}
+@media(max-width:580px){.wf-demo-banner{grid-template-columns:1fr;padding:17px}.wf-demo-banner>span{display:none}.wf-demo-banner label{grid-column:1}.wf-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-review-actions .btn,.wf-editor-actions .btn{width:100%;justify-content:center;text-align:center}.wf-text-box{min-height:0}}
 </style>
 </head>
 <body>
@@ -414,7 +431,25 @@ header{background:#fff}
 <article class="contact-choice"><div class="contact-choice-icon" aria-hidden="true">🤝</div><h2>Vrijwilligers</h2><p>Maak kennis met de mensen achter BJK en ontdek waar je mogelijk aan kunt bijdragen.</p><button class="bjk-inline-link" data-route="vrijwilligers">Naar Word vrijwilliger →</button></article>
 </div><div class="contact-notice"><div class="contact-demo-intro"><span class="eyebrow">Contactformulier · demonstratie</span><h2>Een duidelijke contactroute, zonder zoeken</h2><p>Zo kan het contactformulier op de nieuwe BJK-website eruitzien. Kies een onderwerp en bekijk welke informatie we straks vragen.</p><div class="contact-demo-warning"><span aria-hidden="true">🔒</span><span><strong>Alleen om te bekijken en te testen.</strong> Gebruik uitsluitend fictieve gegevens. Er is geen verzendfunctie en BJK ontvangt of bewaart hier niets.</span></div></div><div class="contact-demo-panel" role="group" aria-labelledby="contact-demo-title"><div class="contact-demo-head"><h3 id="contact-demo-title">Stel je vraag</h3><span>Voorbeeldformulier</span></div><div class="contact-demo-fields"><div class="contact-demo-field"><label for="contact-demo-name">Naam</label><input id="contact-demo-name" type="text" placeholder="Voorbeeldnaam" autocomplete="off" maxlength="100"></div><div class="contact-demo-field"><label for="contact-demo-email">E-mailadres</label><input id="contact-demo-email" type="email" placeholder="voorbeeld@voorbeeld.nl" autocomplete="off" maxlength="180"></div><div class="contact-demo-field"><label for="contact-demo-subject">Onderwerp</label><select id="contact-demo-subject"><option value="">Kies een onderwerp</option><option>Vraag over een kamp</option><option>Praktische informatie</option><option>Vrijwilligerswerk</option><option>Andere vraag</option></select></div><div class="contact-demo-field"><label for="contact-demo-message">Bericht</label><textarea id="contact-demo-message" placeholder="Typ hier een fictieve voorbeeldvraag…" rows="4" maxlength="1500" autocomplete="off"></textarea></div></div><button type="button" class="btn contact-demo-send" disabled aria-disabled="true" title="Verzenden is uitgeschakeld op de testwebsite">Bericht verzenden <span aria-hidden="true">🔒</span></button><p class="contact-demo-hint">Verzenden is uitgeschakeld in dit prototype. Er wordt niets verstuurd.</p></div></div>
 </div></section></div>
-<div id="page-beheer" class="page"><div class="adminbar"><div class="container"><strong>⚙️ Beheerpreview · alleen een lokale demonstratie</strong><span>Geen verbinding met WordPress of andere systemen</span></div></div><section><div class="container"><div class="section-intro"><div><span class="eyebrow">Beheer voor vrijwilligers</span><h2>Inhoud aanpassen zonder programmeerkennis</h2><p>Een afzonderlijk voorbeeld van het beoogde beheer. PR wijzigt teksten; formele seizoensvelden blijven beschermd.</p></div><button class="btn btn-outline" data-route="home">Bekijk publieke website →</button></div><div class="admin-grid"><div class="admin-sidenav"><button class="adminlink active" data-admin="content">✏️ PR-inhoud</button><button class="adminlink" data-admin="seasons">📅 Kampseizoenen</button><button class="adminlink" data-admin="review">📋 Aanlevering 2027</button><button class="adminlink" data-admin="roles">🛡️ Rollen</button></div><div><div class="admin-card" id="admin-content"><h3>PR-teksten bewerken</h3><p class="subnote">Probeer het veld voor Kamp A te wijzigen. De tekst wordt alleen in dit browservenster aangepast; bij herladen vervalt de wijziging.</p><div class="field"><label for="adminpitch">Kamp A · korte sfeeromschrijving</label><textarea class="adminedit" id="adminpitch"></textarea></div><button class="btn btn-primary" id="applypitch">Bekijk aangepaste tekst op kampkaart</button><div class="privacy-strip">✅ Deze redactionele tekst heeft geen toegang tot leeftijdsgrenzen, prijzen, capaciteit of kindgegevens.</div></div><div class="admin-card is-hidden" id="admin-seasons"><h3>Kampseizoenen · scheiding van rollen</h3><p>Deze seizoensvelden zijn in een PR-rol alleen leesbaar. Publiceren of wijzigen vereist een bevoegde bronhouder en goedgekeurde gegevens.</p><table class="admin-table"><thead><tr><th>Kamp</th><th>Jaar</th><th>Status (demo)</th><th>Prijs</th></tr></thead><tbody id="admintable"></tbody></table><p class="readonly" style="margin-top:14px">🔒 In productie afhankelijk van autorisatie en vastgestelde publicatieworkflow.</p></div><div class="admin-card is-hidden" id="admin-review">
+<div id="page-beheer" class="page"><div class="adminbar"><div class="container"><strong>⚙️ Beheerpreview · alleen een lokale demonstratie</strong><span>Geen verbinding met WordPress of andere systemen</span></div></div><section><div class="container"><div class="section-intro"><div><span class="eyebrow">Beheer voor vrijwilligers</span><h2>Inhoud aanpassen zonder programmeerkennis</h2><p>Een demonstratie van een gedeeld beheerproces: PR stelt content voor, een bronhouder controleert en pas daarna kan de wijziging gepubliceerd worden. Formele kampgegevens blijven gescheiden.</p></div><button class="btn btn-outline" data-route="home">Bekijk publieke website →</button></div><div class="wf-demo-banner"><span aria-hidden="true">🔒</span><div><strong>Demonstratie van het beheerproces</strong><p>Er zijn nog geen echte gebruikersaccounts, toegangsrechten, goedkeuringen of publicaties. Je kunt rollen wisselen om de stappen te proberen. Alles blijft uitsluitend in dit browservenster en verdwijnt na verversen.</p></div><label for="workflow-role">Bekijk als rol<select id="workflow-role"><option value="pr">PR / content</option><option value="reviewer">Kampbronhouder / controle</option><option value="board">Bestuur / privacy · inzage</option></select></label></div><div class="admin-grid"><div class="admin-sidenav"><button class="adminlink active" data-admin="content">✏️ PR-inhoud</button><button class="adminlink" data-admin="approval">✅ Controle & publicatie</button><button class="adminlink" data-admin="seasons">📅 Kampseizoenen</button><button class="adminlink" data-admin="review">📋 Aanlevering 2027</button><button class="adminlink" data-admin="roles">🛡️ Rollen</button></div><div><div class="admin-card" id="admin-content"><h3>PR-teksten voorbereiden</h3><p class="subnote">Pas als PR de sfeeromschrijving van Kamp A aan en dien je voorstel ter controle in. <strong>De kampkaart verandert pas nadat het voorstel is goedgekeurd én als demo gepubliceerd.</strong></p><div class="field"><label for="adminpitch">Kamp A · korte sfeeromschrijving</label><textarea class="adminedit" id="adminpitch" maxlength="240" rows="4" placeholder="Schrijf hier een fictieve voorbeeldtekst..."></textarea></div><div class="wf-editor-actions"><button class="btn btn-primary" id="applypitch">Ter controle indienen →</button><button class="btn btn-outline" type="button" data-admin="approval">Bekijk voortgang →</button></div><p class="wf-message" id="workflow-editor-message" role="status" aria-live="polite">Je kunt een fictieve tekstwijziging testen. Er wordt niets naar BJK verstuurd.</p><div class="privacy-strip">✅ Deze redactionele tekst heeft geen toegang tot leeftijdsgrenzen, prijzen, capaciteit of kindgegevens.</div></div><div class="admin-card is-hidden" id="admin-approval">
+ <span class="eyebrow">Van concept naar publicatie</span><h3>Controle & publicatie</h3>
+ <p>Hier zie je hoe een eenvoudige tekstwijziging door verschillende BJK-rollen kan worden verwerkt. Dit is <strong>geen echte autorisatie of publicatie</strong>: de rollenselectie is alleen bedoeld om het proces te demonstreren.</p>
+ <div class="wf-stages" aria-label="Fasen van de demonstratie">
+  <div class="wf-stage" data-wf-stage="draft"><strong>1</strong><span>Concept</span></div>
+  <div class="wf-stage" data-wf-stage="pending"><strong>2</strong><span>Ter controle</span></div>
+  <div class="wf-stage" data-wf-stage="approved"><strong>3</strong><span>Goedgekeurd</span></div>
+  <div class="wf-stage" data-wf-stage="published"><strong>4</strong><span>Demo-publicatie</span></div>
+ </div>
+ <div class="wf-review-head"><strong id="workflow-status">Nog geen voorstel</strong><span class="wf-status-label" id="workflow-role-label">Je bekijkt als PR / content</span></div>
+ <div class="wf-text-grid">
+  <div class="wf-text-box"><span>Huidige tekst op voorbeeldkampkaart</span><p id="workflow-current-text"></p></div>
+  <div class="wf-text-box"><span>Voorgestelde wijziging</span><p id="workflow-proposal-text">Er is nog geen tekst ter controle ingediend.</p></div>
+ </div>
+ <div class="wf-review-actions"><button class="btn btn-primary" type="button" id="workflow-approve" disabled>Goedkeuren</button><button class="btn btn-outline" type="button" id="workflow-reject" disabled>Terug voor aanpassing</button><button class="btn btn-primary" type="button" id="workflow-publish" disabled>Demo-publicatie uitvoeren</button></div>
+ <p id="workflow-message" class="wf-message" role="status" aria-live="polite">Maak eerst bij PR-inhoud een concept aan.</p>
+ <div class="wf-history"><h4>Verloop in dit browservenster</h4><ol id="workflow-history"><li>Er zijn nog geen demonstratiehandelingen uitgevoerd.</li></ol></div>
+ <div class="wf-process-note"><strong>In het definitieve systeem</strong><p>Daarvoor zijn echte accounts, server-side rechten, versiebeheer, een auditlog en een vastgestelde publicatieworkflow nodig. Ook de controle van kampdata, capaciteit en persoonsgegevens blijft gescheiden van redactionele teksten.</p></div>
+ </div><div class="admin-card is-hidden" id="admin-seasons"><h3>Kampseizoenen · scheiding van rollen</h3><p>Deze seizoensvelden zijn in een PR-rol alleen leesbaar. Publiceren of wijzigen vereist een bevoegde bronhouder en goedgekeurde gegevens.</p><table class="admin-table"><thead><tr><th>Kamp</th><th>Jaar</th><th>Status (demo)</th><th>Prijs</th></tr></thead><tbody id="admintable"></tbody></table><p class="readonly" style="margin-top:14px">🔒 In productie afhankelijk van autorisatie en vastgestelde publicatieworkflow.</p></div><div class="admin-card is-hidden" id="admin-review">
   <span class="eyebrow">Voorbereiding op echte kampgegevens</span><h3>Gegevenscontrole kampseizoen 2027</h3>
   <p>Hier zie je welke gegevens BJK per kamp moet bevestigen voordat ze de fictieve gegevens kunnen vervangen. Het is een <strong>leesbare checklist, geen werkend beheersysteem</strong>.</p>
   <div class="review-alert"><span aria-hidden="true">🔒</span><div><strong>Geen 2027-kampgegevens formeel vastgelegd in dit prototype.</strong><p>Alle vijf kampen staan als <em>niet gecontroleerd in de testomgeving</em>. Dat zegt niets over informatie die BJK mogelijk al buiten deze testsite heeft.</p></div></div>
@@ -430,7 +465,7 @@ header{background:#fff}
   <p class="review-footnote">Gebruik het Excelbestand voor de kamporganisatie en de bevoegde BJK-rollen. Het invulbestand mag geen deelnemersgegevens, medische informatie of persoonsgebonden kindgegevens bevatten. Publicatie en verwerking van echte inschrijvingen zijn niet beschikbaar in deze prototypeomgeving.</p>
 </div><div class="admin-card is-hidden" id="admin-roles"><h3>Wie mag wat beheren?</h3><table class="admin-table"><thead><tr><th>Rol</th><th>Wel</th><th>Niet standaard</th></tr></thead><tbody><tr><td>PR / content</td><td>Teksten, beelden, nieuws</td><td>Kindgegevens, capaciteiten</td></tr><tr><td>Kampbronhouder</td><td>Kampbeschrijvingen en validatie</td><td>Volledige aanmeldadministratie</td></tr><tr><td>Aanmeldbureau</td><td>Procesvelden binnen mandaat</td><td>Onbeperkt contentbeheer</td></tr><tr><td>Bestuur / privacy</td><td>Beleid en goedkeuring</td><td>Dagelijks redigeren</td></tr></tbody></table></div></div></div></div></section></div>
   </main>
-  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok E · November 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
+  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok F · November 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
 <script>
 (function(){
 'use strict';
@@ -523,7 +558,60 @@ function check(){
  }
  alternatives.classList.remove('is-hidden');
 }
-function updateAdmin(){const c=camps[0];$('adminpitch').value=c.pitch;$('admintable').innerHTML=camps.map(x=>`<tr><td>${x.name}</td><td>2027 (demo)</td><td>${statuses[x.status][0]}</td><td>Niet vastgesteld</td></tr>`).join('')}
+const editorialFlow={stage:'draft',proposal:'',history:[]};
+const flowLabels={pr:'PR / content',reviewer:'Kampbronhouder / controle',board:'Bestuur / privacy · inzage'};
+function addFlowLog(label){editorialFlow.history.unshift(label);editorialFlow.history=editorialFlow.history.slice(0,8);}
+function setFlowMessage(id,message,tone=''){
+ const el=$(id);el.textContent=message;el.dataset.tone=tone;
+}
+function renderEditorialFlow(){
+ const role=$('workflow-role').value,st=editorialFlow.stage;
+ $('workflow-role-label').textContent='Je bekijkt als '+flowLabels[role];
+ const labels={draft:'Nog geen ingediend voorstel',pending:'Ter controle ingediend',changes:'Terug voor aanpassing',approved:'Goedgekeurd voor demo-publicatie',published:'In dit browservenster gepubliceerd'};
+ $('workflow-status').textContent=labels[st];
+ $('workflow-current-text').textContent=camps[0].pitch;
+ $('workflow-proposal-text').textContent=editorialFlow.proposal||'Er is nog geen tekst ter controle ingediend.';
+ const phases=['draft','pending','approved','published'];const idx=phases.indexOf(st==='changes'?'draft':st);
+ document.querySelectorAll('[data-wf-stage]').forEach((el,i)=>{el.classList.toggle('is-done',i<idx);el.classList.toggle('is-current',i===idx);});
+ $('workflow-approve').disabled=!(role==='reviewer'&&st==='pending');
+ $('workflow-reject').disabled=!(role==='reviewer'&&st==='pending');
+ $('workflow-publish').disabled=!(role==='pr'&&st==='approved');
+ $('adminpitch').disabled=role!=='pr'||st==='pending'||st==='approved';
+ $('applypitch').disabled=role!=='pr'||st==='pending'||st==='approved';
+ $('workflow-history').innerHTML=editorialFlow.history.length?
+ editorialFlow.history.map(e=>'<li>'+esc(e)+'</li>').join(''):
+ '<li>Er zijn nog geen demonstratiehandelingen uitgevoerd.</li>';
+}
+function submitEditorial(){
+ if($('workflow-role').value!=='pr'){setFlowMessage('workflow-editor-message','Alleen de gesimuleerde PR-rol kan hier een concept indienen.','warn');return;}
+ if(editorialFlow.stage==='pending'||editorialFlow.stage==='approved'){setFlowMessage('workflow-editor-message','Rond eerst de lopende beoordeling af.','warn');return;}
+ const proposal=$('adminpitch').value.trim();
+ if(proposal.length<12){setFlowMessage('workflow-editor-message','Gebruik minimaal 12 tekens in de fictieve voorbeeldomschrijving.','warn');return;}
+ if(proposal.length>240){setFlowMessage('workflow-editor-message','Gebruik maximaal 240 tekens.','warn');return;}
+ if(proposal===camps[0].pitch){setFlowMessage('workflow-editor-message','De voorgestelde tekst is gelijk aan de huidige tekst.','warn');return;}
+ editorialFlow.proposal=proposal;editorialFlow.stage='pending';addFlowLog('PR heeft een fictieve tekstwijziging ter controle aangeboden.');
+ renderEditorialFlow();setFlowMessage('workflow-editor-message','Voorstel in deze browser ingediend. Wissel naar de rol Kampbronhouder en open Controle & publicatie.','good');switchAdmin('approval');
+ setFlowMessage('workflow-message','Deze tekst wacht op een fictieve inhoudelijke controle.','');
+}
+function decideEditorial(approved){
+ if($('workflow-role').value!=='reviewer'||editorialFlow.stage!=='pending')return;
+ editorialFlow.stage=approved?'approved':'changes';
+ addFlowLog(approved?'Kampbronhouder heeft de tekst in de demo goedgekeurd.':'Kampbronhouder heeft in de demo om aanpassing gevraagd.');
+ renderEditorialFlow();
+ setFlowMessage('workflow-message',approved?'Goedgekeurd. Wissel naar PR om de wijziging in dit browservenster te publiceren.':'Voorstel teruggestuurd. Wissel naar PR, pas het concept aan en dien opnieuw in.',approved?'good':'warn');
+}
+function publishEditorial(){
+ if($('workflow-role').value!=='pr'||editorialFlow.stage!=='approved')return;
+ camps[0].pitch=editorialFlow.proposal;editorialFlow.stage='published';
+ addFlowLog('PR heeft de goedgekeurde tekst alleen in dit browservenster zichtbaar gemaakt.');
+ $('adminpitch').value=camps[0].pitch;renderHomeCards();renderCards();renderEditorialFlow();
+ setFlowMessage('workflow-message','Demo-publicatie voltooid: de Kamp A-kaart toont nu de nieuwe tekst in deze browser. Herladen maakt dit ongedaan.','good');
+}
+function updateAdmin(){
+ const c=camps[0];$('adminpitch').value=(editorialFlow.stage==='pending'||editorialFlow.stage==='approved'||editorialFlow.stage==='changes')?editorialFlow.proposal:c.pitch;
+ $('admintable').innerHTML=camps.map(x=>`<tr><td>${esc(x.name)}</td><td>2027 (demo)</td><td>${statuses[x.status][0]}</td><td>Niet vastgesteld</td></tr>`).join('');
+ renderEditorialFlow();
+}
 const campReviewFields={
  'Kamp · vaste inhoud':[
   ['Kampnaam','Kamp-/hoofdleiding en PR'],
@@ -566,7 +654,7 @@ function renderCampReview(){
  '</tbody></table></details>'
  ).join('');
 }
-function switchAdmin(which){for(const id of ['content','seasons','review','roles']){$('admin-'+id).classList.toggle('is-hidden',id!==which)}document.querySelectorAll('.adminlink').forEach(x=>x.classList.toggle('active',x.dataset.admin===which));if(which==='review')renderCampReview()}
+function switchAdmin(which){for(const id of ['content','approval','seasons','review','roles']){$('admin-'+id).classList.toggle('is-hidden',id!==which)}document.querySelectorAll('.adminlink').forEach(x=>x.classList.toggle('active',x.dataset.admin===which));if(which==='review')renderCampReview();if(which==='approval'||which==='content')renderEditorialFlow()}
 
 const faqIntro=document.getElementById('parent-to-faq');
 if(faqIntro)faqIntro.addEventListener('click',()=>document.getElementById('parent-faq').scrollIntoView({behavior:'smooth',block:'start'}));
@@ -577,7 +665,12 @@ document.querySelectorAll('[data-faq-target]').forEach(btn=>btn.addEventListener
 document.addEventListener('click',e=>{const link=e.target.closest('[data-route]');if(link){e.preventDefault();go(link.dataset.route);return}const alt=e.target.closest('[data-demo-camp]');if(alt){currentCamp=alt.dataset.demoCamp;updateDetail();return}const camp=e.target.closest('[data-camp]');if(camp){currentCamp=camp.dataset.camp;go('detail');return}const admin=e.target.closest('[data-admin]');if(admin)switchAdmin(admin.dataset.admin)});
 $('mobilemenu').addEventListener('click',()=>{const open=$('topnav').classList.toggle('open');$('mobilemenu').setAttribute('aria-expanded',String(open))});
 $('review-camp-select').addEventListener('change',renderCampReview);
-$('birth-home').addEventListener('change',renderHomeCards);$('birth-camps').addEventListener('change',renderCards);$('filterhome').addEventListener('click',()=>{$('birth-camps').value=$('birth-home').value;go('kampen')});$('clearfilter').addEventListener('click',()=>{$('birth-camps').value='';renderCards()});$('detail-register').addEventListener('click',()=>go('preflight'));$('checkelig').addEventListener('click',check);$('applypitch').addEventListener('click',()=>{camps[0].pitch=$('adminpitch').value.trim()||camps[0].pitch;go('kampen')});addYears();initCompare();initCampJourney();renderHomeCards();renderCards();const start=location.hash.slice(1);if(['home','kampen','ouders','detail','preflight','beheer','over','vrijwilligers','contact'].includes(start))go(start);
+$('workflow-role').addEventListener('change',()=>{renderEditorialFlow();setFlowMessage('workflow-message','De rol is uitsluitend voor de demonstratie gewijzigd. Er zijn geen echte toegangsrechten toegekend.');});
+$('workflow-approve').addEventListener('click',()=>decideEditorial(true));
+$('workflow-reject').addEventListener('click',()=>decideEditorial(false));
+$('workflow-publish').addEventListener('click',publishEditorial);
+
+$('birth-home').addEventListener('change',renderHomeCards);$('birth-camps').addEventListener('change',renderCards);$('filterhome').addEventListener('click',()=>{$('birth-camps').value=$('birth-home').value;go('kampen')});$('clearfilter').addEventListener('click',()=>{$('birth-camps').value='';renderCards()});$('detail-register').addEventListener('click',()=>go('preflight'));$('checkelig').addEventListener('click',check);$('applypitch').addEventListener('click',submitEditorial);addYears();initCompare();initCampJourney();renderHomeCards();renderCards();renderEditorialFlow();const start=location.hash.slice(1);if(['home','kampen','ouders','detail','preflight','beheer','over','vrijwilligers','contact'].includes(start))go(start);
 })();
 </script>
 </body></html>
