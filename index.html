@@ -252,6 +252,25 @@ header{background:#fff}
 @media(max-width:900px){.camp-detail-layout,.camp-journey-layout{grid-template-columns:1fr}.camp-detail-sidebar .sidepanel{position:static}.camp-journey-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.camp-detail-section,.camp-journey-section{padding:30px 0 42px}.camp-detail-cover img{height:245px}.camp-highlights{grid-template-columns:1fr}.camp-detail-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.camp-detail-gallery figure:last-child{grid-column:1/-1}.camp-detail-gallery figure:last-child img{height:185px;aspect-ratio:auto}
 .camp-detail-team,.camp-detail-more{align-items:flex-start;flex-direction:column}.camp-detail-team-symbol{display:none}.camp-journey-steps{gap:9px}.camp-journey-steps>div{padding:14px}.camp-journey-steps strong{font-size:.87rem}.camp-journey-steps p{font-size:.81rem}.camp-journey-form{padding:21px}.camp-journey-explainer{padding:22px}.camp-journey-next-steps{grid-template-columns:1fr}}
+
+/* Bouwblok E – aanlevering en formele gegevenscontrole 2027 (alleen prototype) */
+.review-alert{display:flex;align-items:flex-start;gap:13px;border:1px solid #d6c6a9;background:#fff7e7;color:#5d4b30;border-radius:13px;padding:17px 19px;margin:17px 0}
+.review-alert>span{font-size:1.55rem}.review-alert strong{color:#684b16}.review-alert p{margin:5px 0 0;font-size:.88rem;line-height:1.55}
+.review-actions{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:14px;margin:22px 0}
+.review-actions label{display:grid;gap:7px;min-width:215px;color:#1b526f;font-size:.92rem}.review-actions select{border:1px solid #a9cad9;border-radius:9px;padding:12px;background:#fff;color:#164761;font-size:1rem}
+.review-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:12px 0 23px}.review-totals>div{background:#e8f4fb;border:1px solid #cce3ef;border-radius:12px;padding:15px}
+.review-totals strong{display:block;color:#154f6f;font-size:1.3rem}.review-totals span{font-size:.77rem;line-height:1.45;color:#436b7f;display:block;margin-top:3px}
+.review-field-block{margin:18px 0;border:1px solid #d8e8ef;border-radius:12px;overflow:hidden;background:#fff}
+.review-field-block summary{cursor:pointer;padding:15px 18px;font-weight:800;color:#174e6e;background:#f1f8fb;list-style-position:inside}
+.review-field-block table{width:100%;border-collapse:collapse;font-size:.87rem}.review-field-block th,.review-field-block td{padding:10px 12px;border-top:1px solid #e6edf2;vertical-align:top;text-align:left}
+.review-field-block th{color:#315d73;background:#fafcfd;font-size:.8rem}.review-field-block td:nth-child(2){color:#526b78}.review-state{white-space:normal;border-radius:8px;padding:4px 8px;background:#fff0d6;color:#82531e;display:inline-block;font-size:.76rem;font-weight:750}
+.review-decisions{margin:22px 0 0;padding:20px;background:#f0f8fc;border:1px solid #d6e8f0;border-radius:13px}
+.review-decisions h4{margin:0 0 7px;color:#164b66}.review-decisions>p{margin:0 0 15px;font-size:.89rem;line-height:1.5;color:#4b6a7d}
+.review-decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.review-decision-grid>div{background:#fff;border:1px solid #d5e5ec;border-radius:9px;padding:12px}
+.review-decision-grid strong{display:block;color:#0c658e;font-size:.85rem;margin-bottom:5px}.review-decision-grid span{color:#4d6877;font-size:.83rem;line-height:1.45}
+.review-footnote{font-size:.84rem;line-height:1.6;color:#5b7181;margin:20px 0 0}
+@media(max-width:720px){.review-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.review-decision-grid{grid-template-columns:1fr}.review-field-block{overflow:auto}.review-field-block table{min-width:550px}}
+@media(max-width:470px){.review-totals{grid-template-columns:1fr}.review-actions .btn{width:100%;text-align:center;justify-content:center}.review-actions label{width:100%}}
 </style>
 </head>
 <body>
@@ -395,9 +414,23 @@ header{background:#fff}
 <article class="contact-choice"><div class="contact-choice-icon" aria-hidden="true">🤝</div><h2>Vrijwilligers</h2><p>Maak kennis met de mensen achter BJK en ontdek waar je mogelijk aan kunt bijdragen.</p><button class="bjk-inline-link" data-route="vrijwilligers">Naar Word vrijwilliger →</button></article>
 </div><div class="contact-notice"><div class="contact-demo-intro"><span class="eyebrow">Contactformulier · demonstratie</span><h2>Een duidelijke contactroute, zonder zoeken</h2><p>Zo kan het contactformulier op de nieuwe BJK-website eruitzien. Kies een onderwerp en bekijk welke informatie we straks vragen.</p><div class="contact-demo-warning"><span aria-hidden="true">🔒</span><span><strong>Alleen om te bekijken en te testen.</strong> Gebruik uitsluitend fictieve gegevens. Er is geen verzendfunctie en BJK ontvangt of bewaart hier niets.</span></div></div><div class="contact-demo-panel" role="group" aria-labelledby="contact-demo-title"><div class="contact-demo-head"><h3 id="contact-demo-title">Stel je vraag</h3><span>Voorbeeldformulier</span></div><div class="contact-demo-fields"><div class="contact-demo-field"><label for="contact-demo-name">Naam</label><input id="contact-demo-name" type="text" placeholder="Voorbeeldnaam" autocomplete="off" maxlength="100"></div><div class="contact-demo-field"><label for="contact-demo-email">E-mailadres</label><input id="contact-demo-email" type="email" placeholder="voorbeeld@voorbeeld.nl" autocomplete="off" maxlength="180"></div><div class="contact-demo-field"><label for="contact-demo-subject">Onderwerp</label><select id="contact-demo-subject"><option value="">Kies een onderwerp</option><option>Vraag over een kamp</option><option>Praktische informatie</option><option>Vrijwilligerswerk</option><option>Andere vraag</option></select></div><div class="contact-demo-field"><label for="contact-demo-message">Bericht</label><textarea id="contact-demo-message" placeholder="Typ hier een fictieve voorbeeldvraag…" rows="4" maxlength="1500" autocomplete="off"></textarea></div></div><button type="button" class="btn contact-demo-send" disabled aria-disabled="true" title="Verzenden is uitgeschakeld op de testwebsite">Bericht verzenden <span aria-hidden="true">🔒</span></button><p class="contact-demo-hint">Verzenden is uitgeschakeld in dit prototype. Er wordt niets verstuurd.</p></div></div>
 </div></section></div>
-<div id="page-beheer" class="page"><div class="adminbar"><div class="container"><strong>⚙️ Beheerpreview · alleen een lokale demonstratie</strong><span>Geen verbinding met WordPress of andere systemen</span></div></div><section><div class="container"><div class="section-intro"><div><span class="eyebrow">Beheer voor vrijwilligers</span><h2>Inhoud aanpassen zonder programmeerkennis</h2><p>Een afzonderlijk voorbeeld van het beoogde beheer. PR wijzigt teksten; formele seizoensvelden blijven beschermd.</p></div><button class="btn btn-outline" data-route="home">Bekijk publieke website →</button></div><div class="admin-grid"><div class="admin-sidenav"><button class="adminlink active" data-admin="content">✏️ PR-inhoud</button><button class="adminlink" data-admin="seasons">📅 Kampseizoenen</button><button class="adminlink" data-admin="roles">🛡️ Rollen</button></div><div><div class="admin-card" id="admin-content"><h3>PR-teksten bewerken</h3><p class="subnote">Probeer het veld voor Kamp A te wijzigen. De tekst wordt alleen in dit browservenster aangepast; bij herladen vervalt de wijziging.</p><div class="field"><label for="adminpitch">Kamp A · korte sfeeromschrijving</label><textarea class="adminedit" id="adminpitch"></textarea></div><button class="btn btn-primary" id="applypitch">Bekijk aangepaste tekst op kampkaart</button><div class="privacy-strip">✅ Deze redactionele tekst heeft geen toegang tot leeftijdsgrenzen, prijzen, capaciteit of kindgegevens.</div></div><div class="admin-card is-hidden" id="admin-seasons"><h3>Kampseizoenen · scheiding van rollen</h3><p>Deze seizoensvelden zijn in een PR-rol alleen leesbaar. Publiceren of wijzigen vereist een bevoegde bronhouder en goedgekeurde gegevens.</p><table class="admin-table"><thead><tr><th>Kamp</th><th>Jaar</th><th>Status (demo)</th><th>Prijs</th></tr></thead><tbody id="admintable"></tbody></table><p class="readonly" style="margin-top:14px">🔒 In productie afhankelijk van autorisatie en vastgestelde publicatieworkflow.</p></div><div class="admin-card is-hidden" id="admin-roles"><h3>Wie mag wat beheren?</h3><table class="admin-table"><thead><tr><th>Rol</th><th>Wel</th><th>Niet standaard</th></tr></thead><tbody><tr><td>PR / content</td><td>Teksten, beelden, nieuws</td><td>Kindgegevens, capaciteiten</td></tr><tr><td>Kampbronhouder</td><td>Kampbeschrijvingen en validatie</td><td>Volledige aanmeldadministratie</td></tr><tr><td>Aanmeldbureau</td><td>Procesvelden binnen mandaat</td><td>Onbeperkt contentbeheer</td></tr><tr><td>Bestuur / privacy</td><td>Beleid en goedkeuring</td><td>Dagelijks redigeren</td></tr></tbody></table></div></div></div></div></section></div>
+<div id="page-beheer" class="page"><div class="adminbar"><div class="container"><strong>⚙️ Beheerpreview · alleen een lokale demonstratie</strong><span>Geen verbinding met WordPress of andere systemen</span></div></div><section><div class="container"><div class="section-intro"><div><span class="eyebrow">Beheer voor vrijwilligers</span><h2>Inhoud aanpassen zonder programmeerkennis</h2><p>Een afzonderlijk voorbeeld van het beoogde beheer. PR wijzigt teksten; formele seizoensvelden blijven beschermd.</p></div><button class="btn btn-outline" data-route="home">Bekijk publieke website →</button></div><div class="admin-grid"><div class="admin-sidenav"><button class="adminlink active" data-admin="content">✏️ PR-inhoud</button><button class="adminlink" data-admin="seasons">📅 Kampseizoenen</button><button class="adminlink" data-admin="review">📋 Aanlevering 2027</button><button class="adminlink" data-admin="roles">🛡️ Rollen</button></div><div><div class="admin-card" id="admin-content"><h3>PR-teksten bewerken</h3><p class="subnote">Probeer het veld voor Kamp A te wijzigen. De tekst wordt alleen in dit browservenster aangepast; bij herladen vervalt de wijziging.</p><div class="field"><label for="adminpitch">Kamp A · korte sfeeromschrijving</label><textarea class="adminedit" id="adminpitch"></textarea></div><button class="btn btn-primary" id="applypitch">Bekijk aangepaste tekst op kampkaart</button><div class="privacy-strip">✅ Deze redactionele tekst heeft geen toegang tot leeftijdsgrenzen, prijzen, capaciteit of kindgegevens.</div></div><div class="admin-card is-hidden" id="admin-seasons"><h3>Kampseizoenen · scheiding van rollen</h3><p>Deze seizoensvelden zijn in een PR-rol alleen leesbaar. Publiceren of wijzigen vereist een bevoegde bronhouder en goedgekeurde gegevens.</p><table class="admin-table"><thead><tr><th>Kamp</th><th>Jaar</th><th>Status (demo)</th><th>Prijs</th></tr></thead><tbody id="admintable"></tbody></table><p class="readonly" style="margin-top:14px">🔒 In productie afhankelijk van autorisatie en vastgestelde publicatieworkflow.</p></div><div class="admin-card is-hidden" id="admin-review">
+  <span class="eyebrow">Voorbereiding op echte kampgegevens</span><h3>Gegevenscontrole kampseizoen 2027</h3>
+  <p>Hier zie je welke gegevens BJK per kamp moet bevestigen voordat ze de fictieve gegevens kunnen vervangen. Het is een <strong>leesbare checklist, geen werkend beheersysteem</strong>.</p>
+  <div class="review-alert"><span aria-hidden="true">🔒</span><div><strong>Geen 2027-kampgegevens formeel vastgelegd in dit prototype.</strong><p>Alle vijf kampen staan als <em>niet gecontroleerd in de testomgeving</em>. Dat zegt niets over informatie die BJK mogelijk al buiten deze testsite heeft.</p></div></div>
+  <div class="review-actions">
+    <label for="review-camp-select"><strong>Kies een kamp</strong><select id="review-camp-select" aria-label="Kamp voor controleoverzicht"><option value="A">Kamp A</option><option value="B">Kamp B</option><option value="C">Kamp C</option><option value="D">Kamp D</option><option value="F">Kamp F</option></select></label>
+    <a class="btn btn-primary" href="downloads/BJK_Kampgegevens_2027_Aanleversjabloon_v1.0.xlsx" download>Download invulsjabloon 2027 ↓</a>
+  </div>
+  <div class="review-totals" role="status"><div><strong id="review-camp-name">Kamp A</strong><span>Voorbeeldkamp</span></div><div><strong id="review-field-count">21</strong><span>Benodigde informatievelden</span></div><div><strong id="review-approval-count">0</strong><span>Geregistreerd als vrijgegeven in deze demo</span></div></div>
+  <div id="review-required-fields"></div>
+  <div class="review-decisions"><h4>Welke besluiten blokkeren definitieve publicatie?</h4><p>Bij de invulling moeten de toepasselijke besluiten en voorwaarden aantoonbaar zijn vastgelegd, waaronder:</p>
+    <div class="review-decision-grid"><div><strong>D1 / B1</strong><span>Geboortejaar, toelating en wachtlijst</span></div><div><strong>D2 / B2</strong><span>Kampdatums, prijs, capaciteit en inschrijfmomenten</span></div><div><strong>D3 / B3</strong><span>Betaling, annulering en bevestiging</span></div><div><strong>D5 / D8</strong><span>Privacy, gegevens en beeldrechten</span></div><div><strong>D9</strong><span>Beheerrollen en goedkeurders</span></div><div><strong>G1–G6</strong><span>Formele bouw-startvoorwaarden, afzonderlijk te besluiten</span></div></div>
+  </div>
+  <p class="review-footnote">Gebruik het Excelbestand voor de kamporganisatie en de bevoegde BJK-rollen. Het invulbestand mag geen deelnemersgegevens, medische informatie of persoonsgebonden kindgegevens bevatten. Publicatie en verwerking van echte inschrijvingen zijn niet beschikbaar in deze prototypeomgeving.</p>
+</div><div class="admin-card is-hidden" id="admin-roles"><h3>Wie mag wat beheren?</h3><table class="admin-table"><thead><tr><th>Rol</th><th>Wel</th><th>Niet standaard</th></tr></thead><tbody><tr><td>PR / content</td><td>Teksten, beelden, nieuws</td><td>Kindgegevens, capaciteiten</td></tr><tr><td>Kampbronhouder</td><td>Kampbeschrijvingen en validatie</td><td>Volledige aanmeldadministratie</td></tr><tr><td>Aanmeldbureau</td><td>Procesvelden binnen mandaat</td><td>Onbeperkt contentbeheer</td></tr><tr><td>Bestuur / privacy</td><td>Beleid en goedkeuring</td><td>Dagelijks redigeren</td></tr></tbody></table></div></div></div></div></section></div>
   </main>
-  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok D · November 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
+  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok E · November 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
 <script>
 (function(){
 'use strict';
@@ -491,7 +524,49 @@ function check(){
  alternatives.classList.remove('is-hidden');
 }
 function updateAdmin(){const c=camps[0];$('adminpitch').value=c.pitch;$('admintable').innerHTML=camps.map(x=>`<tr><td>${x.name}</td><td>2027 (demo)</td><td>${statuses[x.status][0]}</td><td>Niet vastgesteld</td></tr>`).join('')}
-function switchAdmin(which){for(const id of ['content','seasons','roles']){$('admin-'+id).classList.toggle('is-hidden',id!==which)}document.querySelectorAll('.adminlink').forEach(x=>x.classList.toggle('active',x.dataset.admin===which))}
+const campReviewFields={
+ 'Kamp · vaste inhoud':[
+  ['Kampnaam','Kamp-/hoofdleiding en PR'],
+  ['Korte sfeeromschrijving','Kamp-/hoofdleiding en PR'],
+  ['Activiteiten en bijzonderheden','Kamp-/hoofdleiding'],
+  ['Leiding voor presentatie','Kamp-/hoofdleiding']
+ ],
+ 'CampSeason · seizoensfeiten':[
+  ['Startdatum en tijd','Kamporganisatie / aanmeldfunctie'],
+  ['Einddatum en tijd','Kamporganisatie / aanmeldfunctie'],
+  ['Aanmelden open vanaf','Aanmeldfunctie'],
+  ['Aanmelden gesloten vanaf','Aanmeldfunctie'],
+  ['Geboortejaar vanaf','Bestuur / aanmeldfunctie'],
+  ['Geboortejaar tot en met','Bestuur / aanmeldfunctie'],
+  ['Doelgroep','Kamporganisatie / bestuur'],
+  ['Prijs EUR','Kamporganisatie / penningmeester'],
+  ['Maximale capaciteit','Aanmeldfunctie'],
+  ['Drempel bijna vol','Aanmeldfunctie'],
+  ['Wachtlijst toegestaan','Bestuur / aanmeldfunctie'],
+  ['Kampcontact (roladres)','Kamporganisatie'],
+  ['Versie inschrijfvoorwaarden','Bestuur / aanmeldfunctie']
+ ],
+ 'Ouderinformatie':[
+  ['Vertrek- en vervoersafspraken','Kamp-/hoofdleiding'],
+  ['Paklijst en download','Kamp-/hoofdleiding'],
+  ['Medicatie/allergie-procedure','Bestuur / privacy / leiding']
+ ],
+ 'Beeldrechten':[['Gebruik foto's goedgekeurd','PR / privacy']]
+};
+function renderCampReview(){
+ const code=$('review-camp-select').value;
+ const groups=Object.entries(campReviewFields);
+ const fields=groups.reduce((n,[,list])=>n+list.length,0);
+ $('review-camp-name').textContent='Kamp '+code;
+ $('review-field-count').textContent=String(fields);
+ $('review-approval-count').textContent='0';
+ $('review-required-fields').innerHTML=groups.map(([group,items],gi)=>
+ '<details class="review-field-block" '+(gi===0?'open':'')+'><summary>'+esc(group)+' · '+items.length+' te controleren</summary><table><thead><tr><th>Te bevestigen veld</th><th>Voorgestelde bronhouder</th><th>In dit prototype</th></tr></thead><tbody>'+
+ items.map(([name,owner])=>'<tr><td>'+esc(name)+'</td><td>'+esc(owner)+'</td><td><span class="review-state">Nog niet geregistreerd</span></td></tr>').join('')+
+ '</tbody></table></details>'
+ ).join('');
+}
+function switchAdmin(which){for(const id of ['content','seasons','review','roles']){$('admin-'+id).classList.toggle('is-hidden',id!==which)}document.querySelectorAll('.adminlink').forEach(x=>x.classList.toggle('active',x.dataset.admin===which));if(which==='review')renderCampReview()}
 
 const faqIntro=document.getElementById('parent-to-faq');
 if(faqIntro)faqIntro.addEventListener('click',()=>document.getElementById('parent-faq').scrollIntoView({behavior:'smooth',block:'start'}));
@@ -501,6 +576,7 @@ document.querySelectorAll('[data-faq-target]').forEach(btn=>btn.addEventListener
 }));
 document.addEventListener('click',e=>{const link=e.target.closest('[data-route]');if(link){e.preventDefault();go(link.dataset.route);return}const alt=e.target.closest('[data-demo-camp]');if(alt){currentCamp=alt.dataset.demoCamp;updateDetail();return}const camp=e.target.closest('[data-camp]');if(camp){currentCamp=camp.dataset.camp;go('detail');return}const admin=e.target.closest('[data-admin]');if(admin)switchAdmin(admin.dataset.admin)});
 $('mobilemenu').addEventListener('click',()=>{const open=$('topnav').classList.toggle('open');$('mobilemenu').setAttribute('aria-expanded',String(open))});
+$('review-camp-select').addEventListener('change',renderCampReview);
 $('birth-home').addEventListener('change',renderHomeCards);$('birth-camps').addEventListener('change',renderCards);$('filterhome').addEventListener('click',()=>{$('birth-camps').value=$('birth-home').value;go('kampen')});$('clearfilter').addEventListener('click',()=>{$('birth-camps').value='';renderCards()});$('detail-register').addEventListener('click',()=>go('preflight'));$('checkelig').addEventListener('click',check);$('applypitch').addEventListener('click',()=>{camps[0].pitch=$('adminpitch').value.trim()||camps[0].pitch;go('kampen')});addYears();initCompare();initCampJourney();renderHomeCards();renderCards();const start=location.hash.slice(1);if(['home','kampen','ouders','detail','preflight','beheer','over','vrijwilligers','contact'].includes(start))go(start);
 })();
 </script>
