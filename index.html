@@ -380,6 +380,43 @@ header{background:#fff}
 @media(max-width:980px){.vol-role-options{grid-template-columns:repeat(2,minmax(0,1fr))}.vol-guide-grid{grid-template-columns:1fr}}
 @media(max-width:720px){.vol-route-page{padding:34px 0 46px}.vol-next-panel{grid-template-columns:1fr;gap:20px;padding:22px}.vol-guide-main,.vol-guide-side{padding:22px}.vol-role-option{min-height:165px}.vol-faq-wrap{padding:36px 0 23px}}
 @media(max-width:500px){.vol-role-options{gap:9px}.vol-role-option{padding:16px 12px;min-height:178px}.vol-role-option strong{font-size:1rem}.vol-role-icon{font-size:1.5rem}.vol-role-check{font-size:.72rem}.vol-guide-top h2{font-size:1.75rem}.vol-privacy-banner{padding:16px}.vol-related>div{display:grid;width:100%}.vol-related .btn{width:100%;text-align:center;justify-content:center}}
+
+/* Bouwblok J — publieke documenteninfrastructuur; zonder onbevestigde ANBI-claims, RSIN of officiële bestandslinks */
+.anbi-section{padding:48px 0 70px;background:#f7fbfd}
+.anbi-prototype-alert{display:flex;gap:15px;align-items:flex-start;max-width:980px;background:#e8f5fb;border:1px solid #bfddeb;border-radius:15px;padding:20px 22px}
+.anbi-prototype-alert>span{font-size:1.55rem}.anbi-prototype-alert strong{color:#124d6a}.anbi-prototype-alert p{color:#41687a;line-height:1.6;font-size:.89rem;margin:5px 0 0}
+.anbi-quick-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:27px 0 32px}
+.anbi-quick-links button{font:inherit;background:#fff;border:1px solid #d5e5ec;border-radius:14px;padding:18px;text-align:left;display:grid;gap:6px;cursor:pointer;color:#1b536f}
+.anbi-quick-links button:hover,.anbi-quick-links button:focus-visible{border-color:#6bafd0;background:#eff8fc;outline-offset:3px}
+.anbi-quick-links button>span{font-size:1.65rem}.anbi-quick-links strong{font-size:.98rem}.anbi-quick-links small{font-size:.81rem;color:#678290}
+.anbi-content-block{scroll-margin-top:30px;background:#fff;border:1px solid #d7e5ed;border-radius:18px;padding:30px 32px;margin:21px 0}
+.anbi-content-head{display:flex;align-items:start;justify-content:space-between;gap:25px;margin-bottom:24px}
+.anbi-content-head h2{color:#154b66;font:850 clamp(1.7rem,2.7vw,2.3rem)/1.2 Arial,sans-serif;letter-spacing:-.03em;margin:8px 0 10px}
+.anbi-content-head p{font-size:.93rem;line-height:1.65;color:#537283;margin:0;max-width:790px}
+.anbi-status-chip{border-radius:8px;background:#fff3dc;color:#805916;padding:9px 11px;font-size:.78rem;font-weight:780;white-space:nowrap;flex-shrink:0}
+.anbi-facts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.anbi-facts-grid>div{border:1px solid #d7e6ed;background:#f9fcfd;border-radius:12px;padding:17px 18px;display:grid;gap:8px}
+.anbi-facts-grid strong{font-size:.92rem;color:#1e5871}.anbi-facts-grid span{font-size:.87rem;color:#6b8190;line-height:1.5}
+.anbi-explainer{font-size:.88rem;line-height:1.65;color:#526f7e;margin:21px 0 0}
+.anbi-document-card{display:flex;gap:19px;border:1px solid #ccdfeb;background:#f2f9fc;padding:22px;border-radius:15px}
+.anbi-document-card>span{font-size:2rem}.anbi-document-card h3{margin:0 0 10px;color:#17506e;font-size:1.2rem}
+.anbi-document-card p{color:#4d7080;font-size:.94rem;line-height:1.65;margin:0 0 13px}.anbi-document-notice{display:inline-block;font-size:.83rem;color:#805c27;background:#fff4df;border-radius:7px;padding:10px 12px}
+.anbi-clarification{padding:16px 19px;margin-top:18px;background:#f8fbfd;border-left:3px solid #4d9ac0;border-radius:7px}
+.anbi-clarification strong{color:#1b5876}.anbi-clarification p{color:#57717e;font-size:.88rem;line-height:1.6;margin:6px 0 0}
+.anbi-doc-list{display:grid;gap:11px}.anbi-doc-list>div{display:grid;grid-template-columns:43px minmax(0,1fr) 120px;gap:14px;align-items:center;border:1px solid #d7e6ed;padding:17px 18px;border-radius:13px}
+.anbi-doc-icon{font-size:1.7rem}.anbi-doc-list strong{color:#19546f}.anbi-doc-list p{color:#577283;font-size:.88rem;line-height:1.55;margin:5px 0 0}
+.anbi-doc-list>div>span:last-child{justify-self:end;background:#fff5e3;color:#82601d;border-radius:8px;padding:8px 10px;white-space:nowrap;font-size:.77rem;font-weight:750}
+.anbi-timing{background:#e8f5fb;border-radius:12px;padding:18px 20px;margin-top:20px}.anbi-timing strong{color:#17546e}
+.anbi-timing p{color:#4d6e7c;font-size:.89rem;line-height:1.65;margin:6px 0 0}
+.anbi-owners-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.anbi-owners-grid>div{padding:20px 18px;border:1px solid #d8e6ee;border-radius:13px;background:#f8fcfd}
+.anbi-owners-grid>div>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#167bab;color:#fff;font-weight:800;margin-bottom:14px}
+.anbi-owners-grid strong{color:#18536e}.anbi-owners-grid p{line-height:1.6;font-size:.85rem;color:#5a7584;margin:8px 0 0}
+.anbi-final-check{display:flex;gap:15px;align-items:flex-start;background:#fff4e3;border:1px solid #efd6ab;border-radius:13px;padding:20px;margin-top:22px}
+.anbi-final-check>span{font-size:1.55rem}.anbi-final-check strong{color:#80571f}.anbi-final-check p{color:#7a623e;font-size:.89rem;line-height:1.64;margin:5px 0 0}
+@media(max-width:980px){.anbi-quick-links,.anbi-owners-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.anbi-section{padding:35px 0 46px}.anbi-content-block{padding:21px}.anbi-content-head{display:block}.anbi-status-chip{display:inline-flex;margin-top:15px}.anbi-facts-grid{grid-template-columns:1fr}.anbi-doc-list>div{grid-template-columns:35px minmax(0,1fr);align-items:start}.anbi-doc-list>div>span:last-child{grid-column:2;justify-self:start}}
+@media(max-width:470px){.anbi-quick-links,.anbi-owners-grid{grid-template-columns:1fr}.anbi-quick-links button{grid-template-columns:35px minmax(0,1fr);column-gap:12px;align-items:center}.anbi-quick-links button>span{grid-row:span 2}.anbi-prototype-alert{padding:16px}.anbi-document-card{gap:12px;padding:17px}.anbi-document-card>span{font-size:1.5rem}}
 </style>
 </head>
 <body>
@@ -504,10 +541,70 @@ header{background:#fff}
 <article class="bjk-feature"><div class="bjk-feature-icon" aria-hidden="true">🕰️</div><h3>De geschiedenis</h3><p>Ontdek hoe BJK in 1959 begon en welke plekken en vrijwilligers de kampen door de jaren heen hebben gevormd.</p><button class="bjk-inline-link" data-route="historie">Bekijk de tijdlijn →</button></article>
 <article class="bjk-feature"><div class="bjk-feature-icon" aria-hidden="true">⛺</div><h3>Onze kampwereld</h3><p>Spel, vriendschap en belevenissen in de buitenlucht. Bekijk onze kampen en ontdek wat een week bijzonder maakt.</p><button class="bjk-inline-link" data-route="kampen">Bekijk de kampen →</button></article>
 <article class="bjk-feature"><div class="bjk-feature-icon" aria-hidden="true">🤝</div><h3>De mensen achter BJK</h3><p>Van bestuur en hoofdleiding tot vertrouwenszaken, materiaal en PR: ontdek de organisatie achter de kampen.</p><button class="bjk-inline-link" data-route="organisatie">Bekijk organisatie & teams →</button></article>
-</div><div class="bjk-document-note"><strong>Organisatie en documenten</strong><p>Actuele statuten, ANBI-publicatiegegevens en formeel beleid krijgen op de definitieve website een duidelijk vindbare plek. Deze documenten worden pas geplaatst na controle en vrijgave door de bevoegde BJK-rollen.</p></div></div></section>
+</div><div class="bjk-document-note"><strong>Organisatie en documenten</strong><p>De pagina voor ANBI, statuten en verantwoording is als concept gebouwd. Alleen bestuurlijk gecontroleerde gegevens en documenten worden later daadwerkelijk gepubliceerd.</p><button class="bjk-inline-link" data-route="anbi">Bekijk ANBI & documenten →</button></div></div></section>
 </div>
 
 
+
+<div id="page-anbi" class="page">
+  <div class="pagehead"><div class="container">
+    <button class="btn btn-outline" data-route="over" style="margin-bottom:18px">← Terug naar Over BJK</button>
+    <span class="eyebrow">Over BJK · openheid & documenten</span>
+    <h1>ANBI, statuten & verantwoording</h1>
+    <p>Hier komen de officiële gegevens en documenten van de stichting overzichtelijk bij elkaar. De pagina is alvast ingericht voor de definitieve publicaties.</p>
+  </div></div>
+  <section class="anbi-section"><div class="container">
+    <div class="anbi-prototype-alert" role="note"><span aria-hidden="true">🔒</span><div>
+      <strong>Dit is een conceptpagina, géén officiële ANBI-publicatie</strong>
+      <p>De actuele ANBI-aanwijzing, het RSIN, de bestuurssamenstelling en de laatste documenten zijn voor deze testsite nog niet geverifieerd. Daarom tonen we geen onbevestigde registratienummers, persoonlijke gegevens, bedragen of documenten. Ook links naar ongetoetste versies ontbreken bewust.</p>
+    </div></div>
+    <div class="anbi-quick-links" aria-label="Onderdelen op deze pagina">
+      <button type="button" data-anbi-target="anbi-gegevens"><span aria-hidden="true">🏛️</span><strong>ANBI-gegevens</strong><small>Openbare informatie</small></button>
+      <button type="button" data-anbi-target="anbi-statuten"><span aria-hidden="true">📜</span><strong>Statuten</strong><small>Actueel document</small></button>
+      <button type="button" data-anbi-target="anbi-verslagen"><span aria-hidden="true">📁</span><strong>Beleid & jaarstukken</strong><small>Publicatieregister</small></button>
+      <button type="button" data-anbi-target="anbi-verantwoordelijkheid"><span aria-hidden="true">✅</span><strong>Controle & beheer</strong><small>Wie controleert wat?</small></button>
+    </div>
+    <section class="anbi-content-block" id="anbi-gegevens" aria-labelledby="anbi-gegevens-title">
+      <div class="anbi-content-head"><div><span class="eyebrow">ANBI en transparantie</span><h2 id="anbi-gegevens-title">Openbare gegevens</h2><p>Onderstaande gegevens worden pas ingevuld nadat het bestuur heeft vastgesteld welke publicatieverplichtingen voor BJK gelden.</p></div><span class="anbi-status-chip">Gegevens te controleren</span></div>
+      <div class="anbi-facts-grid">
+        <div><strong>Statutaire naam en publieksnaam</strong><span>Te bevestigen door bestuur</span></div>
+        <div><strong>ANBI-status en RSIN</strong><span>Actuele registratie nog te controleren</span></div>
+        <div><strong>Post- en contactgegevens</strong><span>Officiële gegevens nog te bevestigen</span></div>
+        <div><strong>Doelstelling van de stichting</strong><span>Formele doelstelling en publieksuitleg nog te controleren</span></div>
+        <div><strong>Bestuursleden en functies</strong><span>Actuele namen en statutaire functies nog te bevestigen</span></div>
+        <div><strong>Beloningsbeleid</strong><span>Goedgekeurde uitleg nog aan te leveren</span></div>
+        <div><strong>Hoofdlijnen van het beleidsplan</strong><span>Doelen, werkzaamheden, inkomsten en bestedingen: nog te bevestigen</span></div>
+        <div><strong>Activiteiten en financiële verantwoording</strong><span>Verslaglegging en jaarstukken nog aan te leveren</span></div>
+      </div>
+      <p class="anbi-explainer">De definitieve openbare pagina bevat uitsluitend gegevens die van toepassing zijn en door BJK zijn goedgekeurd. De actuele ANBI-status wordt niet op basis van dit prototype verondersteld.</p>
+    </section>
+    <section class="anbi-content-block" id="anbi-statuten" aria-labelledby="anbi-statuten-title">
+      <div class="anbi-content-head"><div><span class="eyebrow">Vaste projecteis W-19</span><h2 id="anbi-statuten-title">Statuten</h2><p>De volledige, actuele statuten krijgen een vaste en goed vindbare downloadplek. Ook de geldigheid van de juiste versie wordt voor livegang gecontroleerd.</p></div><span class="anbi-status-chip">Document nog niet vrijgegeven</span></div>
+      <div class="anbi-document-card"><span aria-hidden="true">📜</span><div><h3>Actuele statuten BJK</h3><p>Bestuur bevestigt de laatste geldige versie. Daarna bieden we het document toegankelijk en bij voorkeur als doorzoekbare PDF aan.</p><span class="anbi-document-notice">Download volgt na controle en vrijgave; er is nog geen officieel bestand gekoppeld.</span></div></div>
+      <div class="anbi-clarification"><strong>Waarom apart vermeld?</strong><p>BJK wil de statuten uitdrukkelijk volledig beschikbaar stellen. Die afspraak geldt als afzonderlijke projecteis, naast de toepasselijke ANBI-publicatiegegevens.</p></div>
+    </section>
+    <section class="anbi-content-block" id="anbi-verslagen" aria-labelledby="anbi-verslagen-title">
+      <div class="anbi-content-head"><div><span class="eyebrow">Beleid, activiteiten & cijfers</span><h2 id="anbi-verslagen-title">Documentenregister</h2><p>Een vaste plaats voor bestuurlijk vrijgegeven informatie, zonder verouderde of onbevestigde bestanden te publiceren.</p></div><span class="anbi-status-chip">Aanlevering open</span></div>
+      <div class="anbi-doc-list" role="list">
+        <div role="listitem"><div class="anbi-doc-icon" aria-hidden="true">📝</div><div><strong>Actueel beleidsplan</strong><p>De hoofdlijnen van beleid, werkzaamheden en inzet van middelen. Bestuur levert de gecontroleerde versie.</p></div><span>Nog te leveren</span></div>
+        <div role="listitem"><div class="anbi-doc-icon" aria-hidden="true">📅</div><div><strong>Activiteitenverslag</strong><p>Verslag van de activiteiten over de toepasselijke periode; laatste versie nog door BJK te bepalen.</p></div><span>Nog te leveren</span></div>
+        <div role="listitem"><div class="anbi-doc-icon" aria-hidden="true">📊</div><div><strong>Financiële verantwoording</strong><p>Balans, baten en lasten, toelichting en eventuele voorgeschreven standaardformulieren.</p></div><span>Nog te leveren</span></div>
+        <div role="listitem"><div class="anbi-doc-icon" aria-hidden="true">⚖️</div><div><strong>Beloningsbeleid en bestuursgegevens</strong><p>Actuele, door het bestuur gecontroleerde publieke toelichting op het beleid en de functies.</p></div><span>Nog te leveren</span></div>
+      </div>
+      <div class="anbi-timing"><strong>Jaarlijkse actualisatie</strong><p>De verantwoordelijke BJK-rollen bepalen welke gegevens wanneer opnieuw worden beoordeeld. De financiële verantwoording wordt volgens de toepasselijke publicatieplicht tijdig gepubliceerd. Welke formulieren nodig zijn, beoordeelt het bestuur met de penningmeester.</p></div>
+    </section>
+    <section class="anbi-content-block" id="anbi-verantwoordelijkheid" aria-labelledby="anbi-verantwoordelijkheid-title">
+      <div class="anbi-content-head"><div><span class="eyebrow">Voorbereiding livegang</span><h2 id="anbi-verantwoordelijkheid-title">Controle en verantwoordelijkheid</h2><p>Met dit proces voorkomen we dat een concept of achterhaalde versie als vastgesteld beleid online komt.</p></div></div>
+      <div class="anbi-owners-grid">
+        <div><span>1</span><strong>Bestuur</strong><p>Controleert ANBI-status, statuten, bestuurssamenstelling, doelstelling, beleidsplan en beloningsbeleid.</p></div>
+        <div><span>2</span><strong>Penningmeester</strong><p>Levert de financiële stukken en beoordeelt samen met het bestuur de formulierplicht.</p></div>
+        <div><span>3</span><strong>PR</strong><p>Controleert begrijpelijkheid, bereikbaarheid en de vindbaarheid van de openbare stukken.</p></div>
+        <div><span>4</span><strong>Technisch beheer</strong><p>Publiceert alleen vrijgegeven documenten en test of de juiste bestanden bereikbaar en toegankelijk zijn.</p></div>
+      </div>
+      <div class="anbi-final-check"><span aria-hidden="true">🔍</span><div><strong>Publicatievoorwaarde voor de definitieve website</strong><p>Geen officiële ANBI-statusclaim zonder verificatie. Geen statuten- of jaarstukkenlink naar een onbevestigde versie. Vóór livegang moeten de gegevens, bereikbaarheid, vindbaarheid en beheerafspraken zijn gecontroleerd.</p></div></div>
+    </section>
+  </div></section>
+</div>
 <div id="page-organisatie" class="page">
   <div class="pagehead"><div class="container">
     <button class="btn btn-outline" data-route="over" style="margin-bottom:18px">← Terug naar Over BJK</button>
@@ -737,7 +834,7 @@ header{background:#fff}
   <p class="review-footnote">Gebruik het Excelbestand voor de kamporganisatie en de bevoegde BJK-rollen. Het invulbestand mag geen deelnemersgegevens, medische informatie of persoonsgebonden kindgegevens bevatten. Publicatie en verwerking van echte inschrijvingen zijn niet beschikbaar in deze prototypeomgeving.</p>
 </div><div class="admin-card is-hidden" id="admin-roles"><h3>Wie mag wat beheren?</h3><table class="admin-table"><thead><tr><th>Rol</th><th>Wel</th><th>Niet standaard</th></tr></thead><tbody><tr><td>PR / content</td><td>Teksten, beelden, nieuws</td><td>Kindgegevens, capaciteiten</td></tr><tr><td>Kampbronhouder</td><td>Kampbeschrijvingen en validatie</td><td>Volledige aanmeldadministratie</td></tr><tr><td>Aanmeldbureau</td><td>Procesvelden binnen mandaat</td><td>Onbeperkt contentbeheer</td></tr><tr><td>Bestuur / privacy</td><td>Beleid en goedkeuring</td><td>Dagelijks redigeren</td></tr></tbody></table></div></div></div></div></section></div>
   </main>
-  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#historie" data-route="historie">Geschiedenis</a></p><p><a href="#organisatie" data-route="organisatie">Organisatie & teams</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#vrijwilligers-aanmelden" data-route="vrijwilligers-aanmelden">Vrijwilligersroute</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok I (EHBO toegevoegd) · November 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
+  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#historie" data-route="historie">Geschiedenis</a></p><p><a href="#organisatie" data-route="organisatie">Organisatie & teams</a></p><p><a href="#anbi" data-route="anbi">ANBI, statuten & documenten</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#vrijwilligers-aanmelden" data-route="vrijwilligers-aanmelden">Vrijwilligersroute</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok J · November 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
 <script>
 (function(){
 'use strict';
@@ -779,7 +876,7 @@ function initCampJourney(){
 function addYears(){for(const id of ['birth-home','birth-camps','preflight-year']){for(let y=2012;y<=2021;y++){const o=document.createElement('option');o.value=y;o.textContent=y+' (voorbeeld)';$(id).appendChild(o)}}}
 function renderCards(){const selected=$('birth-camps').value;const shown=camps.filter(c=>!selected||(Number(selected)>=c.min&&Number(selected)<=c.max));$('all-cards').innerHTML=shown.map(card).join('');$('countcamps').textContent=shown.length+' van '+camps.length+' kampen in dit demonstratieoverzicht';if(!shown.length)$('all-cards').innerHTML='<div class="empty" style="grid-column:1/-1"><h3>Geen passend voorbeeldkamp gevonden</h3><p>Probeer een ander geboortejaar. De echte website zal ook de contact- en uitzonderingsroute tonen volgens de BJK-afspraken.</p></div>'}
 function renderHomeCards(){const selected=$('birth-home').value;let shown=camps.filter(c=>!selected||(Number(selected)>=c.min&&Number(selected)<=c.max));$('home-cards').innerHTML=(shown.length?shown.slice(0,3):[]).map(card).join('')||'<div class="empty" style="grid-column:1/-1">Geen match in deze fictieve gegevens. Bekijk het volledige kampenoverzicht of wis het filter.</div>'}
-function go(route){if(route==='detail'||route==='preflight'){updateDetail()}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+route));document.querySelectorAll('.nav-btn').forEach(n=>n.classList.toggle('active',(n.dataset.route===route||(['historie','organisatie'].includes(route)&&n.dataset.route==='over')||(route==='vrijwilligers-aanmelden'&&n.dataset.route==='vrijwilligers'))));$('topnav').classList.remove('open');$('mobilemenu').setAttribute('aria-expanded','false');window.history.replaceState(null,'','#'+route);window.scrollTo({top:0,behavior:'instant'});if(route==='kampen')renderCards();if(route==='home')renderHomeCards();if(route==='beheer')updateAdmin()}
+function go(route){if(route==='detail'||route==='preflight'){updateDetail()}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+route));document.querySelectorAll('.nav-btn').forEach(n=>n.classList.toggle('active',(n.dataset.route===route||(['historie','organisatie','anbi'].includes(route)&&n.dataset.route==='over')||(route==='vrijwilligers-aanmelden'&&n.dataset.route==='vrijwilligers'))));$('topnav').classList.remove('open');$('mobilemenu').setAttribute('aria-expanded','false');window.history.replaceState(null,'','#'+route);window.scrollTo({top:0,behavior:'instant'});if(route==='kampen')renderCards();if(route==='home')renderHomeCards();if(route==='beheer')updateAdmin()}
 const campThemes={
  A:{title:'Buiten zijn en samen spelen',highlights:[['🌲','Buiten beleven','Ruimte voor avontuurlijke activiteiten in de buitenlucht.'],['🤝','Samenwerken','Samen uitdagingen aangaan en plezier maken.'],['🎨','Afwisseling','Spel en creativiteit als voorbeeld voor de kampweek.']],photos:['team-spel','buiten-spelen','creatief','kampvuur']},
  B:{title:'Een week vol spel en vriendschap',highlights:[['🎉','Samen plezier','Gezellige activiteiten die je met elkaar beleeft.'],['💬','Nieuwe contacten','Een groep waar je elkaar leert kennen.'],['🎲','Groepsspellen','Spel en samenwerking als rode draad.']],photos:['samen-plezier','feestavond','busreis','team-spel']},
@@ -949,7 +1046,7 @@ document.querySelectorAll('[data-faq-target]').forEach(btn=>btn.addEventListener
  const detail=document.getElementById(btn.dataset.faqTarget);
  if(detail){detail.open=true;detail.scrollIntoView({behavior:'smooth',block:'center'});}
 }));
-document.addEventListener('click',e=>{const link=e.target.closest('[data-route]');if(link){e.preventDefault();if(link.dataset.volStart)setVolunteerRole(link.dataset.volStart);go(link.dataset.route);return}const vol=e.target.closest('[data-vol-role]');if(vol){setVolunteerRole(vol.dataset.volRole);return}const alt=e.target.closest('[data-demo-camp]');if(alt){currentCamp=alt.dataset.demoCamp;updateDetail();return}const camp=e.target.closest('[data-camp]');if(camp){currentCamp=camp.dataset.camp;go('detail');return}const orgJump=e.target.closest('[data-org-target]');if(orgJump){const section=document.getElementById(orgJump.dataset.orgTarget);if(section)section.scrollIntoView({behavior:'smooth',block:'start'});return}const admin=e.target.closest('[data-admin]');if(admin)switchAdmin(admin.dataset.admin)});
+document.addEventListener('click',e=>{const link=e.target.closest('[data-route]');if(link){e.preventDefault();if(link.dataset.volStart)setVolunteerRole(link.dataset.volStart);go(link.dataset.route);return}const vol=e.target.closest('[data-vol-role]');if(vol){setVolunteerRole(vol.dataset.volRole);return}const alt=e.target.closest('[data-demo-camp]');if(alt){currentCamp=alt.dataset.demoCamp;updateDetail();return}const camp=e.target.closest('[data-camp]');if(camp){currentCamp=camp.dataset.camp;go('detail');return}const anbiJump=e.target.closest('[data-anbi-target]');if(anbiJump){const target=document.getElementById(anbiJump.dataset.anbiTarget);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});return}const orgJump=e.target.closest('[data-org-target]');if(orgJump){const section=document.getElementById(orgJump.dataset.orgTarget);if(section)section.scrollIntoView({behavior:'smooth',block:'start'});return}const admin=e.target.closest('[data-admin]');if(admin)switchAdmin(admin.dataset.admin)});
 $('mobilemenu').addEventListener('click',()=>{const open=$('topnav').classList.toggle('open');$('mobilemenu').setAttribute('aria-expanded',String(open))});
 $('review-camp-select').addEventListener('change',renderCampReview);
 $('workflow-role').addEventListener('change',()=>{renderEditorialFlow();setFlowMessage('workflow-message','De rol is uitsluitend voor de demonstratie gewijzigd. Er zijn geen echte toegangsrechten toegekend.');});
@@ -957,7 +1054,7 @@ $('workflow-approve').addEventListener('click',()=>decideEditorial(true));
 $('workflow-reject').addEventListener('click',()=>decideEditorial(false));
 $('workflow-publish').addEventListener('click',publishEditorial);
 
-$('birth-home').addEventListener('change',renderHomeCards);$('birth-camps').addEventListener('change',renderCards);$('filterhome').addEventListener('click',()=>{$('birth-camps').value=$('birth-home').value;go('kampen')});$('clearfilter').addEventListener('click',()=>{$('birth-camps').value='';renderCards()});$('detail-register').addEventListener('click',()=>go('preflight'));$('checkelig').addEventListener('click',check);$('applypitch').addEventListener('click',submitEditorial);addYears();initCompare();initCampJourney();renderHomeCards();renderCards();renderEditorialFlow();setVolunteerRole('leiding');const start=location.hash.slice(1);if(['home','kampen','ouders','detail','preflight','beheer','over','historie','organisatie','vrijwilligers','vrijwilligers-aanmelden','contact'].includes(start))go(start);
+$('birth-home').addEventListener('change',renderHomeCards);$('birth-camps').addEventListener('change',renderCards);$('filterhome').addEventListener('click',()=>{$('birth-camps').value=$('birth-home').value;go('kampen')});$('clearfilter').addEventListener('click',()=>{$('birth-camps').value='';renderCards()});$('detail-register').addEventListener('click',()=>go('preflight'));$('checkelig').addEventListener('click',check);$('applypitch').addEventListener('click',submitEditorial);addYears();initCompare();initCampJourney();renderHomeCards();renderCards();renderEditorialFlow();setVolunteerRole('leiding');const start=location.hash.slice(1);if(['home','kampen','ouders','detail','preflight','beheer','over','historie','organisatie','anbi','vrijwilligers','vrijwilligers-aanmelden','contact'].includes(start))go(start);
 })();
 </script>
 </body></html>
