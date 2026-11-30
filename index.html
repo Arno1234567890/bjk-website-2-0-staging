@@ -323,8 +323,8 @@ header{background:#fff}
 .org-intro-heading{margin:37px 0 22px}.org-intro-heading h2{color:#104760;font:850 clamp(1.9rem,3vw,2.5rem)/1.13 Arial,sans-serif;letter-spacing:-.03em;margin:8px 0 12px}
 .org-intro-heading p{color:#526f7e;line-height:1.65;margin:0}
 .org-jump-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:32px}
-.org-jump-grid a{display:flex;align-items:center;gap:9px;padding:17px 13px;border:1px solid #d5e5ec;border-radius:12px;background:#fff;color:#155471;font-weight:780;text-decoration:none;font-size:.86rem;transition:border-color .15s,background .15s}
-.org-jump-grid a:hover,.org-jump-grid a:focus-visible{background:#e8f5fb;border-color:#84bfd9;outline-offset:3px}
+.org-jump-grid button{display:flex;align-items:center;gap:9px;padding:17px 13px;border:1px solid #d5e5ec;border-radius:12px;background:#fff;color:#155471;font-weight:780;text-decoration:none;font-size:.86rem;transition:border-color .15s,background .15s}
+.org-jump-grid button:hover,.org-jump-grid button:focus-visible{background:#e8f5fb;border-color:#84bfd9;outline-offset:3px}
 .org-team-block{display:grid;grid-template-columns:85px minmax(0,1fr);gap:24px;padding:29px 32px;margin:17px 0;border-radius:18px;border:1px solid #d7e6ed;background:#fff;scroll-margin-top:30px}
 .org-team-icon{height:66px;width:66px;border-radius:18px;background:#eaf6fb;display:grid;place-items:center;font-size:1.95rem}
 .org-team-main h2{color:#154f6c;font-size:1.58rem;margin:5px 0 10px}.org-team-main>p{margin:0 0 16px;line-height:1.68;color:#486777;max-width:850px}
@@ -342,8 +342,9 @@ header{background:#fff}
 .org-contact-safety{display:flex;align-items:start;gap:13px;border:1px solid #b5d3e2;background:#edf7fb;border-radius:14px;padding:22px;margin-top:21px}
 .org-contact-safety>span{font-size:1.65rem}.org-contact-safety strong{color:#174f6d}.org-contact-safety p{color:#496d80;font-size:.92rem;line-height:1.65;margin:8px 0 12px}
 @media(max-width:1050px){.org-jump-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.org-camp-leads{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){.org-content-section{padding:36px 0 45px}.org-jump-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.org-jump-grid a{padding:13px 10px}.org-team-block{grid-template-columns:1fr;padding:20px;gap:9px}.org-team-icon{height:51px;width:51px;border-radius:12px;font-size:1.6rem}.org-camp-leads{grid-template-columns:repeat(2,minmax(0,1fr))}.org-next-step{flex-direction:column;align-items:start;padding:22px;gap:17px}.org-next-step .btn{width:100%;text-align:center;justify-content:center}}
+@media(max-width:720px){.org-content-section{padding:36px 0 45px}.org-jump-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.org-jump-grid button{padding:13px 10px}.org-team-block{grid-template-columns:1fr;padding:20px;gap:9px}.org-team-icon{height:51px;width:51px;border-radius:12px;font-size:1.6rem}.org-camp-leads{grid-template-columns:repeat(2,minmax(0,1fr))}.org-next-step{flex-direction:column;align-items:start;padding:22px;gap:17px}.org-next-step .btn{width:100%;text-align:center;justify-content:center}}
 @media(max-width:430px){.org-jump-grid{grid-template-columns:1fr}.org-camp-leads{grid-template-columns:1fr}.org-source-alert{padding:15px}.org-team-main h2{font-size:1.38rem}}
+.org-jump-grid button{font:inherit;text-align:left;cursor:pointer;width:100%}
 </style>
 </head>
 <body>
@@ -483,11 +484,11 @@ header{background:#fff}
     <div class="org-source-alert" role="note"><span aria-hidden="true">ℹ️</span><div><strong>Conceptpagina – teamgegevens nog te bevestigen</strong><p>De organisatieonderdelen staan alvast op hun plek. Actuele namen, functies, foto's en contactgegevens worden pas ingevuld nadat BJK deze heeft gecontroleerd en vrijgegeven. De onderstaande teksten beschrijven de beoogde structuur.</p></div></div>
     <div class="org-intro-heading"><span class="eyebrow">Vijf vaste onderdelen</span><h2>Wie doet wat binnen BJK?</h2><p>Zo wordt voor ouders, vrijwilligers en andere betrokkenen duidelijk waar hun vraag thuishoort.</p></div>
     <div class="org-jump-grid" aria-label="Onderdelen van de organisatie">
-      <a href="#org-bestuur">🏛️ <span>Bestuur</span></a>
-      <a href="#org-hoofdleiding">⛺ <span>Hoofdleiding</span></a>
-      <a href="#org-vertrouwenszaken">🛡️ <span>Vertrouwenszaken</span></a>
-      <a href="#org-materiaal">🧰 <span>Materiaalcommissie</span></a>
-      <a href="#org-pr">📣 <span>PR-commissie</span></a>
+      <button type="button" data-org-target="org-bestuur">🏛️ <span>Bestuur</span></button>
+      <button type="button" data-org-target="org-hoofdleiding">⛺ <span>Hoofdleiding</span></button>
+      <button type="button" data-org-target="org-vertrouwenszaken">🛡️ <span>Vertrouwenszaken</span></button>
+      <button type="button" data-org-target="org-materiaal">🧰 <span>Materiaalcommissie</span></button>
+      <button type="button" data-org-target="org-pr">📣 <span>PR-commissie</span></button>
     </div>
     <article class="org-team-block" id="org-bestuur">
       <div class="org-team-icon" aria-hidden="true">🏛️</div>
@@ -839,7 +840,7 @@ document.querySelectorAll('[data-faq-target]').forEach(btn=>btn.addEventListener
  const detail=document.getElementById(btn.dataset.faqTarget);
  if(detail){detail.open=true;detail.scrollIntoView({behavior:'smooth',block:'center'});}
 }));
-document.addEventListener('click',e=>{const link=e.target.closest('[data-route]');if(link){e.preventDefault();go(link.dataset.route);return}const alt=e.target.closest('[data-demo-camp]');if(alt){currentCamp=alt.dataset.demoCamp;updateDetail();return}const camp=e.target.closest('[data-camp]');if(camp){currentCamp=camp.dataset.camp;go('detail');return}const admin=e.target.closest('[data-admin]');if(admin)switchAdmin(admin.dataset.admin)});
+document.addEventListener('click',e=>{const link=e.target.closest('[data-route]');if(link){e.preventDefault();go(link.dataset.route);return}const alt=e.target.closest('[data-demo-camp]');if(alt){currentCamp=alt.dataset.demoCamp;updateDetail();return}const camp=e.target.closest('[data-camp]');if(camp){currentCamp=camp.dataset.camp;go('detail');return}const orgJump=e.target.closest('[data-org-target]');if(orgJump){const section=document.getElementById(orgJump.dataset.orgTarget);if(section)section.scrollIntoView({behavior:'smooth',block:'start'});return}const admin=e.target.closest('[data-admin]');if(admin)switchAdmin(admin.dataset.admin)});
 $('mobilemenu').addEventListener('click',()=>{const open=$('topnav').classList.toggle('open');$('mobilemenu').setAttribute('aria-expanded',String(open))});
 $('review-camp-select').addEventListener('change',renderCampReview);
 $('workflow-role').addEventListener('change',()=>{renderEditorialFlow();setFlowMessage('workflow-message','De rol is uitsluitend voor de demonstratie gewijzigd. Er zijn geen echte toegangsrechten toegekend.');});
