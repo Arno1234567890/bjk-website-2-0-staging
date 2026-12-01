@@ -564,6 +564,21 @@ header{background:#fff}
 .feedback-floating:hover,.feedback-floating:focus-visible{background:#286d4b}
 @media(max-width:820px){.feedback-options{grid-template-columns:1fr}}
 @media(max-width:600px){.feedback-section{padding:30px 0 52px}.feedback-option{padding:22px}.feedback-followup,.feedback-privacy-note{padding:17px}.feedback-floating{right:11px;bottom:11px;padding:10px 14px;font-size:.81rem}.feedback-external-link{width:100%}}
+
+/* Bouwblok Q – mobile usability: verified narrow-screen title and touch-target fixes */
+@media(max-width:350px){
+  .pagehead h1{font-size:2rem;overflow-wrap:anywhere;hyphens:auto}
+}
+.bjk-inline-link{display:inline-flex;align-items:center;min-height:44px;padding:10px 0;line-height:1.4}
+.footcols p{margin:0}
+.footcols .foottext{margin-top:11px;line-height:1.65}
+.footcols a{display:inline-flex;align-items:center;min-height:42px;line-height:1.45;padding:8px 0}
+.feedback-floating[hidden]{display:none!important}
+@media(max-width:600px){
+  .feedback-floating{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));min-width:64px;min-height:56px;flex-direction:column;justify-content:center;gap:1px;padding:5px 7px;border-radius:17px;font-size:.72rem;line-height:1.15}
+  .feedback-floating>span[aria-hidden]{font-size:1.13rem}
+  .feedback-floating-label{display:block;font-weight:840}
+}
 </style>
 </head>
 <body>
@@ -1204,8 +1219,8 @@ header{background:#fff}
   <p class="review-footnote">Gebruik het Excelbestand voor de kamporganisatie en de bevoegde BJK-rollen. Het invulbestand mag geen deelnemersgegevens, medische informatie of persoonsgebonden kindgegevens bevatten. Publicatie en verwerking van echte inschrijvingen zijn niet beschikbaar in deze prototypeomgeving.</p>
 </div><div class="admin-card is-hidden" id="admin-roles"><h3>Wie mag wat beheren?</h3><table class="admin-table"><thead><tr><th>Rol</th><th>Wel</th><th>Niet standaard</th></tr></thead><tbody><tr><td>PR / content</td><td>Teksten, beelden, nieuws</td><td>Kindgegevens, capaciteiten</td></tr><tr><td>Kampbronhouder</td><td>Kampbeschrijvingen en validatie</td><td>Volledige aanmeldadministratie</td></tr><tr><td>Aanmeldbureau</td><td>Procesvelden binnen mandaat</td><td>Onbeperkt contentbeheer</td></tr><tr><td>Bestuur / privacy</td><td>Beleid en goedkeuring</td><td>Dagelijks redigeren</td></tr></tbody></table></div></div></div></div></section></div>
   </main>
-  <button class="feedback-floating" type="button" data-route="feedback" aria-label="Geef feedback op de testwebsite"><span aria-hidden="true">💬</span> Feedback</button>
-  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#historie" data-route="historie">Geschiedenis</a></p><p><a href="#organisatie" data-route="organisatie">Organisatie & teams</a></p><p><a href="#steunen" data-route="steunen">Steun BJK</a></p><p><a href="#kamplocatie" data-route="kamplocatie">Kamplocatie & terrein</a></p><p><a href="#agenda-docs" data-route="agenda-docs">Activiteitenagenda & downloads</a></p><p><a href="#anbi" data-route="anbi">ANBI, statuten & documenten</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#vrijwilligers-aanmelden" data-route="vrijwilligers-aanmelden">Vrijwilligersroute</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#feedback" data-route="feedback">Geef feedback op de testwebsite</a></p><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok P · December 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
+  <button class="feedback-floating" type="button" data-route="feedback" aria-label="Geef feedback op de testwebsite"><span aria-hidden="true">💬</span><span class="feedback-floating-label">Feedback</span></button>
+  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#historie" data-route="historie">Geschiedenis</a></p><p><a href="#organisatie" data-route="organisatie">Organisatie & teams</a></p><p><a href="#steunen" data-route="steunen">Steun BJK</a></p><p><a href="#kamplocatie" data-route="kamplocatie">Kamplocatie & terrein</a></p><p><a href="#agenda-docs" data-route="agenda-docs">Activiteitenagenda & downloads</a></p><p><a href="#anbi" data-route="anbi">ANBI, statuten & documenten</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#vrijwilligers-aanmelden" data-route="vrijwilligers-aanmelden">Vrijwilligersroute</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#feedback" data-route="feedback">Geef feedback op de testwebsite</a></p><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok Q · December 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
 <script>
 (function(){
 'use strict';
@@ -1257,6 +1272,7 @@ function go(route,{historyMode='push',focus=true}={}){
    if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');
  });
  $('topnav').classList.remove('open');$('mobilemenu').setAttribute('aria-expanded','false');$('mobilemenu').setAttribute('aria-label','Toon navigatie');
+ const feedbackButton=document.querySelector('.feedback-floating');if(feedbackButton)feedbackButton.hidden=(route==='feedback');
  const title=page.querySelector('h1');document.title='BJK Website 2.0 | '+(title?title.textContent.trim():'Prototype')+' · Test';
  if(historyMode==='push'&&location.hash!=='#'+route)window.history.pushState({route},'','#'+route);
  else if(historyMode==='replace'&&location.hash!=='#'+route)window.history.replaceState({route},'','#'+route);
@@ -1471,7 +1487,18 @@ document.querySelectorAll('[data-faq-target]').forEach(btn=>btn.addEventListener
  if(detail){detail.open=true;detail.scrollIntoView({behavior:'smooth',block:'center'});}
 }));
 document.addEventListener('click',e=>{const link=e.target.closest('[data-route]');if(link){e.preventDefault();if(link.dataset.volStart)setVolunteerRole(link.dataset.volStart);go(link.dataset.route);return}const vol=e.target.closest('[data-vol-role]');if(vol){setVolunteerRole(vol.dataset.volRole);return}const zone=e.target.closest('[data-terrain-zone]');if(zone){setTerrainZone(zone.dataset.terrainZone);return}const filter=e.target.closest('[data-agenda-filter]');if(filter){setAgendaFilter(filter.dataset.agendaFilter);return}const alt=e.target.closest('[data-demo-camp]');if(alt){currentCamp=alt.dataset.demoCamp;updateDetail();return}const camp=e.target.closest('[data-camp]');if(camp){currentCamp=camp.dataset.camp;go('detail');return}const anbiJump=e.target.closest('[data-anbi-target]');if(anbiJump){const target=document.getElementById(anbiJump.dataset.anbiTarget);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});return}const orgJump=e.target.closest('[data-org-target]');if(orgJump){const section=document.getElementById(orgJump.dataset.orgTarget);if(section)section.scrollIntoView({behavior:'smooth',block:'start'});return}const admin=e.target.closest('[data-admin]');if(admin)switchAdmin(admin.dataset.admin)});
+function closeMobileNavigation(restoreFocus=false){
+ const nav=$('topnav'),trigger=$('mobilemenu');
+ if(!nav.classList.contains('open'))return;
+ nav.classList.remove('open');
+ trigger.setAttribute('aria-expanded','false');
+ trigger.setAttribute('aria-label','Toon navigatie');
+ if(restoreFocus)trigger.focus();
+}
 $('mobilemenu').addEventListener('click',()=>{const open=$('topnav').classList.toggle('open');$('mobilemenu').setAttribute('aria-expanded',String(open));$('mobilemenu').setAttribute('aria-label',open?'Verberg navigatie':'Toon navigatie')});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('topnav').classList.contains('open')){event.preventDefault();closeMobileNavigation(true)}});
+document.addEventListener('click',event=>{if(!event.target.closest('#topnav')&&!event.target.closest('#mobilemenu'))closeMobileNavigation()});
+window.addEventListener('resize',()=>{if(window.innerWidth>720)closeMobileNavigation()});
 $('review-camp-select').addEventListener('change',renderCampReview);
 $('download-camp-select').addEventListener('change',e=>setDownloadCamp(e.target.value));
 $('workflow-role').addEventListener('change',()=>{renderEditorialFlow();setFlowMessage('workflow-message','De rol is uitsluitend voor de demonstratie gewijzigd. Er zijn geen echte toegangsrechten toegekend.');});
