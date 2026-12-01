@@ -427,6 +427,31 @@ header{background:#fff}
 .parents-faq-list details{scroll-margin-top:112px}
 @media(max-width:720px){.org-team-block,.anbi-content-block,.parents-faq-list details{scroll-margin-top:95px}}
 .admin-page-title{font:850 clamp(1.7rem,2.7vw,2.3rem)/1.13 Arial,sans-serif;letter-spacing:-.03em;color:#104760;margin:8px 0 16px}
+
+/* Bouwblok L – Steun BJK, conceptuitwerking zonder betaalgegevens of onbevestigde sponsoring */
+.support-section{padding:42px 0 70px;background:#f7fbf9}
+.support-prototype-note{display:flex;align-items:flex-start;gap:14px;max-width:970px;border-radius:15px;background:#e8f4ed;border:1px solid #bfdbcb;padding:20px 22px}
+.support-prototype-note>span{font-size:1.55rem}.support-prototype-note strong{color:#215841}.support-prototype-note p{font-size:.89rem;line-height:1.65;color:#44695a;margin:5px 0 0}
+.support-intro{margin:38px 0 20px;max-width:800px}.support-intro h2,.support-path h2{color:#1b503c;font:800 clamp(1.7rem,2.8vw,2.35rem)/1.16 Arial,sans-serif;letter-spacing:-.03em;margin:8px 0 13px}.support-intro p{line-height:1.7;color:#537064;margin:0}
+.support-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.support-choice{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid #d6e5dc;border-radius:17px;padding:26px 24px;min-height:320px}
+.support-icon{font-size:2rem;margin-bottom:12px}.support-kicker{font-size:.73rem;letter-spacing:.11em;text-transform:uppercase;font-weight:840;color:#427b5f}
+.support-choice h3{color:#174c37;font-size:1.35rem;margin:7px 0 11px}.support-choice p{font-size:.92rem;color:#547063;line-height:1.7;margin-bottom:22px}
+.support-choice .bjk-inline-link{margin-top:auto}
+.support-path{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(265px,.72fr);gap:22px;align-items:stretch}
+.support-path-copy{background:#fff;border:1px solid #dae7de;border-radius:18px;padding:30px}.support-path-copy>p{color:#537065;line-height:1.75;max-width:690px}
+.support-path-steps{display:grid;gap:19px;margin-top:27px}
+.support-path-steps>div{display:flex;align-items:flex-start;gap:13px}.support-path-steps>div>span{background:#e2f1e7;color:#245d42;display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;font-weight:900}
+.support-path-steps strong{color:#26513f}.support-path-steps p{color:#597368;font-size:.88rem;line-height:1.6;margin:4px 0 0}
+.support-aside{background:#e4f0e7;border:1px solid #b9d4c2;border-radius:18px;padding:29px;display:flex;flex-direction:column;align-items:flex-start}
+.support-aside>span{font-size:2rem}.support-aside h3{font-size:1.45rem;color:#184d38;margin:16px 0 12px}.support-aside>p{line-height:1.7;font-size:.91rem;color:#456354}
+.support-aside .btn{margin-top:15px}.support-aside .support-aside-small{font-size:.8rem;margin:20px 0 0;color:#526b5c}
+.support-review{display:flex;align-items:flex-start;gap:15px;border-radius:14px;background:#fff6e8;border:1px solid #ebd6b3;padding:21px 24px;margin-top:28px}
+.support-review>span{font-size:1.65rem}.support-review strong{color:#76551f}.support-review p{font-size:.89rem;color:#766344;line-height:1.7;margin:5px 0 0}
+.support-over-entry{margin-top:20px;border:1px solid #c9ded0;border-radius:17px;background:#eff8f1;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.support-over-entry h3{font-size:1.35rem;color:#1b523b;margin:5px 0 10px}.support-over-entry p{margin:0;color:#577264;font-size:.92rem;line-height:1.65;max-width:710px}.support-over-entry .btn{flex-shrink:0}
+@media(max-width:900px){.support-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.support-path{grid-template-columns:1fr}}
+@media(max-width:650px){.support-section{padding:33px 0 48px}.support-choices{grid-template-columns:1fr}.support-choice{min-height:0;padding:24px}.support-path-copy,.support-aside{padding:22px}.support-over-entry{display:block}.support-over-entry .btn{margin-top:18px}.support-review,.support-prototype-note{padding:18px}}
 </style>
 </head>
 <body>
@@ -552,11 +577,73 @@ header{background:#fff}
 <article class="bjk-feature"><div class="bjk-feature-icon" aria-hidden="true">🕰️</div><h3>De geschiedenis</h3><p>Ontdek hoe BJK in 1959 begon en welke plekken en vrijwilligers de kampen door de jaren heen hebben gevormd.</p><button class="bjk-inline-link" data-route="historie">Bekijk de tijdlijn →</button></article>
 <article class="bjk-feature"><div class="bjk-feature-icon" aria-hidden="true">⛺</div><h3>Onze kampwereld</h3><p>Spel, vriendschap en belevenissen in de buitenlucht. Bekijk onze kampen en ontdek wat een week bijzonder maakt.</p><button class="bjk-inline-link" data-route="kampen">Bekijk de kampen →</button></article>
 <article class="bjk-feature"><div class="bjk-feature-icon" aria-hidden="true">🤝</div><h3>De mensen achter BJK</h3><p>Van bestuur en hoofdleiding tot vertrouwenszaken, materiaal en PR: ontdek de organisatie achter de kampen.</p><button class="bjk-inline-link" data-route="organisatie">Bekijk organisatie & teams →</button></article>
-</div><div class="bjk-document-note"><strong>Organisatie en documenten</strong><p>De pagina voor ANBI, statuten en verantwoording is als concept gebouwd. Alleen bestuurlijk gecontroleerde gegevens en documenten worden later daadwerkelijk gepubliceerd.</p><button class="bjk-inline-link" data-route="anbi">Bekijk ANBI & documenten →</button></div></div></section>
+</div><div class="bjk-document-note"><strong>Organisatie en documenten</strong><p>De pagina voor ANBI, statuten en verantwoording is als concept gebouwd. Alleen bestuurlijk gecontroleerde gegevens en documenten worden later daadwerkelijk gepubliceerd.</p><button class="bjk-inline-link" data-route="anbi">Bekijk ANBI & documenten →</button></div><div class="support-over-entry"><div><span class="eyebrow">Meedoen of bijdragen</span><h3>Steun BJK</h3><p>Naast vrijwilligerswerk is er ruimte om mogelijke vormen van samenwerking en praktische ondersteuning te verkennen. Deze mogelijkheden worden nog met BJK afgestemd.</p></div><button type="button" class="btn btn-primary" data-route="steunen">Bekijk hoe je kunt helpen →</button></div></div></section>
 </div>
 
 
 
+
+<div id="page-steunen" class="page">
+  <div class="pagehead"><div class="container">
+    <button type="button" class="btn btn-outline" data-route="over" style="margin-bottom:18px">← Terug naar Over BJK</button>
+    <span class="eyebrow">Over BJK · betrokken blijven</span>
+    <h1>Steun BJK op een manier die bij je past</h1>
+    <p>Je kunt op verschillende manieren betrokken zijn bij Stichting Betuwse Jeugdkampen. Ontdek waar je mogelijk kunt helpen en welke vragen we eerst met BJK afstemmen.</p>
+  </div></div>
+  <section class="support-section"><div class="container">
+    <div class="support-prototype-note" role="note"><span aria-hidden="true">ℹ️</span><div>
+      <strong>Conceptpagina voor de testwebsite</strong>
+      <p>De mogelijkheden voor sponsoring, financiële bijdragen, materiaal en samenwerking zijn nog niet door BJK bevestigd. Deze pagina bevat daarom geen betaalverzoek, bankrekeningnummer, sponsorpakketten of toezeggingen over besteding. Alle samenwerkingen verlopen pas via een door BJK bevestigde contactroute.</p>
+    </div></div>
+    <div class="support-intro"><span class="eyebrow">Manieren om bij te dragen</span><h2>Hoe zou je BJK willen ondersteunen?</h2><p>We laten hier mogelijke routes zien. Het bestuur en de betrokken werkgroepen beoordelen welke daarvan BJK daadwerkelijk aanbiedt.</p></div>
+    <div class="support-choices">
+      <article class="support-choice">
+        <div class="support-icon" aria-hidden="true">🤝</div>
+        <span class="support-kicker">Meedoen</span>
+        <h3>Vrijwilliger worden</h3>
+        <p>Ben je graag betrokken bij kampen, activiteiten of de organisatie daaromheen? Bekijk de verschillende vrijwilligersfuncties, waaronder kampleiding, hoofdleiding, EHBO en commissiewerk.</p>
+        <button type="button" class="bjk-inline-link" data-route="vrijwilligers-aanmelden">Ontdek de vrijwilligersrollen →</button>
+      </article>
+      <article class="support-choice">
+        <div class="support-icon" aria-hidden="true">🛠️</div>
+        <span class="support-kicker">Praktisch ondersteunen</span>
+        <h3>Materiaal, kennis of inzet</h3>
+        <p>Misschien heb je ervaring, vaardigheden of middelen die van pas kunnen komen. Welke ondersteuning mogelijk of gewenst is, stemt BJK eerst af met de betreffende werkgroep.</p>
+        <button type="button" class="bjk-inline-link" data-route="contact">Bekijk contactmogelijkheden →</button>
+      </article>
+      <article class="support-choice">
+        <div class="support-icon" aria-hidden="true">🌱</div>
+        <span class="support-kicker">Samenwerking</span>
+        <h3>Sponsor of partner</h3>
+        <p>Wil je vanuit een bedrijf of organisatie meedenken over ondersteuning? De eventuele sponsorvormen, afspraken en contactpersoon moeten nog door BJK worden bevestigd.</p>
+        <button type="button" class="bjk-inline-link" data-route="contact">Naar de contactpagina →</button>
+      </article>
+    </div>
+    <div class="support-path">
+      <div class="support-path-copy">
+        <span class="eyebrow">Een zorgvuldig vervolg</span>
+        <h2>Contact begint met een gesprek</h2>
+        <p>Het is belangrijk dat de mogelijkheden bij de stichting passen en dat duidelijk is wie een aanbod beoordeelt. Daarom worden eventuele afspraken over sponsoring, materiaal of financiële ondersteuning pas gemaakt via een officiële BJK-contactpersoon.</p>
+        <div class="support-path-steps">
+          <div><span>1</span><div><strong>Vertel waarmee je wilt helpen</strong><p>Bekijk de contactroute of vrijwilligersfuncties. Er is hier nog geen algemeen steunformulier.</p></div></div>
+          <div><span>2</span><div><strong>BJK bespreekt de mogelijkheden</strong><p>De verantwoordelijke werkgroep bekijkt of een bijdrage passend en gewenst is.</p></div></div>
+          <div><span>3</span><div><strong>Maak heldere afspraken</strong><p>Alleen als BJK de voorwaarden en verantwoordelijke heeft bevestigd.</p></div></div>
+        </div>
+      </div>
+      <aside class="support-aside">
+        <span aria-hidden="true">💬</span>
+        <h3>Een idee voor BJK?</h3>
+        <p>Wil je helpen maar weet je nog niet hoe? Op de contactpagina kun je zien welke routes het nieuwe ontwerp gaat bieden. Het contactformulier daar is nog een demonstratie en verzendt geen berichten.</p>
+        <button type="button" class="btn btn-primary" data-route="contact">Bekijk de contactroute →</button>
+        <p class="support-aside-small">Geen daadwerkelijke sponsoring of donatie mogelijk op deze testwebsite.</p>
+      </aside>
+    </div>
+    <div class="support-review">
+      <span aria-hidden="true">✅</span><div><strong>Wat moet BJK nog bevestigen?</strong>
+      <p>Het bestuur en de betrokken werkgroepen bepalen welke steunvormen passen bij het beleid, wie vragen ontvangt, of en hoe sponsoren zichtbaar worden, en welke afspraken gelden voor giften, materialen en beeldgebruik. We publiceren geen mogelijkheden als feit voordat dit is vastgesteld.</p></div>
+    </div>
+  </div></section>
+</div>
 <div id="page-anbi" class="page">
   <div class="pagehead"><div class="container">
     <button class="btn btn-outline" data-route="over" style="margin-bottom:18px">← Terug naar Over BJK</button>
@@ -845,7 +932,7 @@ header{background:#fff}
   <p class="review-footnote">Gebruik het Excelbestand voor de kamporganisatie en de bevoegde BJK-rollen. Het invulbestand mag geen deelnemersgegevens, medische informatie of persoonsgebonden kindgegevens bevatten. Publicatie en verwerking van echte inschrijvingen zijn niet beschikbaar in deze prototypeomgeving.</p>
 </div><div class="admin-card is-hidden" id="admin-roles"><h3>Wie mag wat beheren?</h3><table class="admin-table"><thead><tr><th>Rol</th><th>Wel</th><th>Niet standaard</th></tr></thead><tbody><tr><td>PR / content</td><td>Teksten, beelden, nieuws</td><td>Kindgegevens, capaciteiten</td></tr><tr><td>Kampbronhouder</td><td>Kampbeschrijvingen en validatie</td><td>Volledige aanmeldadministratie</td></tr><tr><td>Aanmeldbureau</td><td>Procesvelden binnen mandaat</td><td>Onbeperkt contentbeheer</td></tr><tr><td>Bestuur / privacy</td><td>Beleid en goedkeuring</td><td>Dagelijks redigeren</td></tr></tbody></table></div></div></div></div></section></div>
   </main>
-  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#historie" data-route="historie">Geschiedenis</a></p><p><a href="#organisatie" data-route="organisatie">Organisatie & teams</a></p><p><a href="#anbi" data-route="anbi">ANBI, statuten & documenten</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#vrijwilligers-aanmelden" data-route="vrijwilligers-aanmelden">Vrijwilligersroute</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok K · November 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
+  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#historie" data-route="historie">Geschiedenis</a></p><p><a href="#organisatie" data-route="organisatie">Organisatie & teams</a></p><p><a href="#steunen" data-route="steunen">Steun BJK</a></p><p><a href="#anbi" data-route="anbi">ANBI, statuten & documenten</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#vrijwilligers-aanmelden" data-route="vrijwilligers-aanmelden">Vrijwilligersroute</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok L · December 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
 <script>
 (function(){
 'use strict';
@@ -892,7 +979,7 @@ function go(route,{historyMode='push',focus=true}={}){
  if(route==='detail'||route==='preflight')updateDetail();
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===page));
  document.querySelectorAll('.nav-btn').forEach(n=>{
-   const active=n.dataset.route===route||(['historie','organisatie','anbi'].includes(route)&&n.dataset.route==='over')||(route==='vrijwilligers-aanmelden'&&n.dataset.route==='vrijwilligers');
+   const active=n.dataset.route===route||(['historie','organisatie','anbi','steunen'].includes(route)&&n.dataset.route==='over')||(route==='vrijwilligers-aanmelden'&&n.dataset.route==='vrijwilligers');
    n.classList.toggle('active',active);
    if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');
  });
@@ -1081,7 +1168,7 @@ $('workflow-approve').addEventListener('click',()=>decideEditorial(true));
 $('workflow-reject').addEventListener('click',()=>decideEditorial(false));
 $('workflow-publish').addEventListener('click',publishEditorial);
 
-$('birth-home').addEventListener('change',renderHomeCards);$('birth-camps').addEventListener('change',renderCards);$('filterhome').addEventListener('click',()=>{$('birth-camps').value=$('birth-home').value;go('kampen')});$('clearfilter').addEventListener('click',()=>{$('birth-camps').value='';renderCards()});$('detail-register').addEventListener('click',()=>go('preflight'));$('checkelig').addEventListener('click',check);$('applypitch').addEventListener('click',submitEditorial);addYears();initCompare();initCampJourney();renderHomeCards();renderCards();renderEditorialFlow();setVolunteerRole('leiding');const allowedRoutes=['home','kampen','ouders','detail','preflight','beheer','over','historie','organisatie','anbi','vrijwilligers','vrijwilligers-aanmelden','contact'];const currentRoute=()=>allowedRoutes.includes(location.hash.slice(1))?location.hash.slice(1):'home';go(currentRoute(),{historyMode:'none',focus:false});window.addEventListener('popstate',()=>go(currentRoute(),{historyMode:'none'}));window.addEventListener('hashchange',()=>{const route=location.hash.slice(1);if(allowedRoutes.includes(route)&&!$('page-'+route).classList.contains('active'))go(route,{historyMode:'none'});});
+$('birth-home').addEventListener('change',renderHomeCards);$('birth-camps').addEventListener('change',renderCards);$('filterhome').addEventListener('click',()=>{$('birth-camps').value=$('birth-home').value;go('kampen')});$('clearfilter').addEventListener('click',()=>{$('birth-camps').value='';renderCards()});$('detail-register').addEventListener('click',()=>go('preflight'));$('checkelig').addEventListener('click',check);$('applypitch').addEventListener('click',submitEditorial);addYears();initCompare();initCampJourney();renderHomeCards();renderCards();renderEditorialFlow();setVolunteerRole('leiding');const allowedRoutes=['home','kampen','ouders','detail','preflight','beheer','over','historie','organisatie','anbi','steunen','vrijwilligers','vrijwilligers-aanmelden','contact'];const currentRoute=()=>allowedRoutes.includes(location.hash.slice(1))?location.hash.slice(1):'home';go(currentRoute(),{historyMode:'none',focus:false});window.addEventListener('popstate',()=>go(currentRoute(),{historyMode:'none'}));window.addEventListener('hashchange',()=>{const route=location.hash.slice(1);if(allowedRoutes.includes(route)&&!$('page-'+route).classList.contains('active'))go(route,{historyMode:'none'});});
 })();
 </script>
 </body></html>
