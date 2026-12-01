@@ -533,6 +533,34 @@ header{background:#fff}
 @media(max-width:900px){.agenda-event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.agendadocs-section{padding:34px 0 50px}.agenda-event-grid{grid-template-columns:1fr}.agenda-event{min-height:0}.downloads-picker{display:block}.downloads-picker select{margin-top:18px;width:100%;min-width:0}.download-row{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:18px}.download-status{grid-column:2;justify-self:start;white-space:normal}.downloads-related{padding:22px}.downloads-related-actions .btn{width:100%}.agendadocs-prototype-note{padding:17px}.agenda-filter{padding:10px 14px}}
 
+
+/* Bouwblok O — laagdrempelige feedbackroute voor de BJK-testwebsite */
+.feedback-section{background:#f6faf8;padding:43px 0 66px}
+.feedback-intro-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.75fr);gap:20px;align-items:stretch}
+.feedback-main-panel,.feedback-side-panel{border:1px solid #d5e5dc;border-radius:18px;background:#fff;padding:29px}
+.feedback-main-panel h2{color:#1b5039;font:800 clamp(1.7rem,2.7vw,2.3rem)/1.16 Arial,sans-serif;letter-spacing:-.03em;margin:8px 0 12px}
+.feedback-main-panel>p{font-size:.94rem;line-height:1.75;color:#547160}
+.feedback-steps{display:grid;gap:21px;margin:26px 0 30px}
+.feedback-steps>div{display:flex;align-items:flex-start;gap:13px}
+.feedback-steps>div>span{display:grid;place-items:center;flex:0 0 35px;height:35px;border-radius:50%;background:#dfefe5;color:#226044;font-weight:850}
+.feedback-steps strong{color:#21573d}.feedback-steps p{margin:5px 0 0;font-size:.89rem;line-height:1.6;color:#5c7868}
+.feedback-external-link{text-decoration:none;max-width:100%}
+.feedback-main-panel .feedback-external-note{font-size:.8rem;color:#67806f;line-height:1.6;margin:13px 0 0}
+.feedback-side-panel{background:#eef7f0}
+.feedback-side-icon{font-size:2rem}.feedback-side-panel h2{color:#20523b;font-size:1.4rem;margin:14px 0 24px}
+.feedback-theme-list{display:grid;gap:21px}.feedback-theme-list>div{display:flex;gap:12px;align-items:flex-start}
+.feedback-theme-list>div>span{font-size:1.25rem}.feedback-theme-list strong{font-size:.92rem;color:#285a43}
+.feedback-theme-list p{margin:4px 0 0;color:#557263;font-size:.85rem;line-height:1.6}
+.feedback-privacy-note{display:flex;align-items:flex-start;gap:15px;margin-top:24px;padding:21px 23px;border:1px solid #ead5b1;background:#fff5e6;border-radius:14px}
+.feedback-privacy-note>span{font-size:1.55rem}.feedback-privacy-note strong{color:#79581d}
+.feedback-privacy-note p{font-size:.88rem;line-height:1.7;color:#75613e;margin:6px 0 0}
+.feedback-route-back{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px;border:1px solid #d6e5db;border-radius:14px;background:#fff}
+.feedback-route-back strong{color:#22543e}.feedback-route-back p{font-size:.87rem;line-height:1.6;color:#577264;margin:6px 0 0}
+.feedback-route-back .btn{flex-shrink:0}
+.feedback-floating{position:fixed;right:19px;bottom:19px;z-index:28;display:flex;align-items:center;gap:8px;background:#194f39;border:2px solid #fff;color:#fff;box-shadow:0 6px 20px #133e3047;border-radius:999px;padding:12px 19px;font-weight:850;font-size:.9rem;cursor:pointer}
+.feedback-floating:hover,.feedback-floating:focus-visible{background:#286d4b}
+@media(max-width:850px){.feedback-intro-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.feedback-section{padding:32px 0 49px}.feedback-main-panel,.feedback-side-panel{padding:22px}.feedback-route-back{display:block}.feedback-route-back .btn{margin-top:15px}.feedback-floating{right:11px;bottom:11px;padding:10px 14px;font-size:.81rem}}
 </style>
 </head>
 <body>
@@ -1085,6 +1113,42 @@ header{background:#fff}
     <div class="vol-related"><span class="eyebrow">Verder ontdekken</span><div><button class="btn btn-secondary" data-route="organisatie">Bekijk de BJK-teams →</button><button class="btn btn-outline" data-route="vrijwilligers">Terug naar vrijwilligerswerk →</button></div></div>
   </div></section>
 </div>
+
+<div id="page-feedback" class="page">
+  <div class="pagehead"><div class="container">
+    <span class="eyebrow">Voor BJK-websiteteam, kampteams & bestuur</span>
+    <h1>Wat vind je van de nieuwe BJK-website?</h1>
+    <p>Zie je iets wat niet klopt, onduidelijk is of beter kan? Laat het ons weten via een kort online formulier. Ook een positieve opmerking of een goed idee is welkom.</p>
+  </div></div>
+  <section class="feedback-section"><div class="container">
+    <div class="feedback-intro-grid">
+      <div class="feedback-main-panel">
+        <span class="eyebrow">Website testen</span>
+        <h2>Feedback geven zonder Word-document</h2>
+        <p>Bekijk de website rustig op je telefoon of computer. Kom je iets tegen? Open het formulier en beschrijf kort wat je hebt gezien. Vermeld bij voorkeur de betreffende pagina, wat er niet goed gaat en wat je anders zou willen.</p>
+        <div class="feedback-steps">
+          <div><span>1</span><div><strong>Bekijk een onderdeel van de testwebsite</strong><p>Probeer bijvoorbeeld Kampen, Voor ouders, Vrijwilligers of de organisatiepagina.</p></div></div>
+          <div><span>2</span><div><strong>Vul het feedbackformulier in</strong><p>Selecteer het onderwerp en schrijf je opmerking op. Houd het concreet; meerdere punten mogen apart worden ingestuurd.</p></div></div>
+          <div><span>3</span><div><strong>Het websiteteam beoordeelt de opmerking</strong><p>De verzamelde reacties helpen om ontwerp en inhoud gericht te verbeteren. De verdere verwerking en verantwoordelijke worden nog met het team afgesproken.</p></div></div>
+        </div>
+        <a class="btn btn-primary feedback-external-link" href="https://form.jotform.com/263343926010046" target="_blank" rel="noopener noreferrer">Open het online feedbackformulier ↗</a>
+        <p class="feedback-external-note">Opent een formulier van Jotform in een nieuw tabblad. Ingestuurde reacties worden door deze externe dienst verwerkt; ze worden niet lokaal in de BJK-testwebsite opgeslagen.</p>
+      </div>
+      <aside class="feedback-side-panel">
+        <span class="feedback-side-icon" aria-hidden="true">📝</span><h2>Waarover kun je reageren?</h2>
+        <div class="feedback-theme-list">
+          <div><span aria-hidden="true">🔍</span><div><strong>Onjuist of onduidelijk</strong><p>Bijvoorbeeld een tekst, uitleg of verwijzing die niet klopt.</p></div></div>
+          <div><span aria-hidden="true">🧩</span><div><strong>Ontbreekt of werkt niet</strong><p>Bijvoorbeeld een ontbrekende functie, informatie of een knop die niet reageert.</p></div></div>
+          <div><span aria-hidden="true">💡</span><div><strong>Idee of verbetering</strong><p>Een suggestie om de website begrijpelijker of prettiger te maken.</p></div></div>
+          <div><span aria-hidden="true">👍</span><div><strong>Wat werkt juist goed?</strong><p>Ook positieve ervaringen helpen om goede ontwerpkeuzes te behouden.</p></div></div>
+        </div>
+      </aside>
+    </div>
+    <div class="feedback-privacy-note"><span aria-hidden="true">🛡️</span><div><strong>Let op privacy en vertrouwelijkheid</strong>
+    <p>Vul uitsluitend opmerkingen over het ontwerp in. Deel geen namen of gegevens van kinderen of ouders, medische informatie, wachtwoorden of andere privégegevens. Het formulier is niet bedoeld voor officiële kampaanmeldingen, incidentmeldingen of vertrouwenszaken. Het bestuur en de verantwoordelijke BJK-personen moeten nog bevestigen wie de reacties mag inzien, hoe lang ze worden bewaard en welke privacyafspraken met de formulierdienst gelden.</p></div></div>
+    <div class="feedback-route-back"><div><strong>Weet je niet meer welke pagina je wilde beoordelen?</strong><p>Ga terug naar de homepage en bekijk opnieuw wat je wilde testen.</p></div><button type="button" class="btn btn-secondary" data-route="home">Terug naar de website →</button></div>
+  </div></section>
+</div>
 <div id="page-contact" class="page">
 <div class="pagehead"><div class="container"><span class="eyebrow">Contact en hulp</span><h1>Waar kunnen we je mee helpen?</h1><p>Een vraag over een kampweek, de voorbereiding of vrijwilligerswerk? Kies hieronder het onderwerp dat bij je vraag past.</p></div></div>
 <section class="contact-section"><div class="container"><div class="contact-grid">
@@ -1127,7 +1191,8 @@ header{background:#fff}
   <p class="review-footnote">Gebruik het Excelbestand voor de kamporganisatie en de bevoegde BJK-rollen. Het invulbestand mag geen deelnemersgegevens, medische informatie of persoonsgebonden kindgegevens bevatten. Publicatie en verwerking van echte inschrijvingen zijn niet beschikbaar in deze prototypeomgeving.</p>
 </div><div class="admin-card is-hidden" id="admin-roles"><h3>Wie mag wat beheren?</h3><table class="admin-table"><thead><tr><th>Rol</th><th>Wel</th><th>Niet standaard</th></tr></thead><tbody><tr><td>PR / content</td><td>Teksten, beelden, nieuws</td><td>Kindgegevens, capaciteiten</td></tr><tr><td>Kampbronhouder</td><td>Kampbeschrijvingen en validatie</td><td>Volledige aanmeldadministratie</td></tr><tr><td>Aanmeldbureau</td><td>Procesvelden binnen mandaat</td><td>Onbeperkt contentbeheer</td></tr><tr><td>Bestuur / privacy</td><td>Beleid en goedkeuring</td><td>Dagelijks redigeren</td></tr></tbody></table></div></div></div></div></section></div>
   </main>
-  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#historie" data-route="historie">Geschiedenis</a></p><p><a href="#organisatie" data-route="organisatie">Organisatie & teams</a></p><p><a href="#steunen" data-route="steunen">Steun BJK</a></p><p><a href="#kamplocatie" data-route="kamplocatie">Kamplocatie & terrein</a></p><p><a href="#agenda-docs" data-route="agenda-docs">Activiteitenagenda & downloads</a></p><p><a href="#anbi" data-route="anbi">ANBI, statuten & documenten</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#vrijwilligers-aanmelden" data-route="vrijwilligers-aanmelden">Vrijwilligersroute</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok N · December 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
+  <button class="feedback-floating" type="button" data-route="feedback" aria-label="Geef feedback op de testwebsite"><span aria-hidden="true">💬</span> Feedback</button>
+  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#historie" data-route="historie">Geschiedenis</a></p><p><a href="#organisatie" data-route="organisatie">Organisatie & teams</a></p><p><a href="#steunen" data-route="steunen">Steun BJK</a></p><p><a href="#kamplocatie" data-route="kamplocatie">Kamplocatie & terrein</a></p><p><a href="#agenda-docs" data-route="agenda-docs">Activiteitenagenda & downloads</a></p><p><a href="#anbi" data-route="anbi">ANBI, statuten & documenten</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#vrijwilligers-aanmelden" data-route="vrijwilligers-aanmelden">Vrijwilligersroute</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#feedback" data-route="feedback">Geef feedback op de testwebsite</a></p><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok O · December 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
 <script>
 (function(){
 'use strict';
@@ -1401,7 +1466,7 @@ $('workflow-approve').addEventListener('click',()=>decideEditorial(true));
 $('workflow-reject').addEventListener('click',()=>decideEditorial(false));
 $('workflow-publish').addEventListener('click',publishEditorial);
 
-$('birth-home').addEventListener('change',renderHomeCards);$('birth-camps').addEventListener('change',renderCards);$('filterhome').addEventListener('click',()=>{$('birth-camps').value=$('birth-home').value;go('kampen')});$('clearfilter').addEventListener('click',()=>{$('birth-camps').value='';renderCards()});$('detail-register').addEventListener('click',()=>go('preflight'));$('checkelig').addEventListener('click',check);$('applypitch').addEventListener('click',submitEditorial);addYears();initCompare();initCampJourney();renderHomeCards();renderCards();renderEditorialFlow();setVolunteerRole('leiding');setTerrainZone('keuken');setAgendaFilter('all');setDownloadCamp('A');const allowedRoutes=['home','kampen','ouders','detail','preflight','beheer','over','historie','organisatie','anbi','steunen','kamplocatie','agenda-docs','vrijwilligers','vrijwilligers-aanmelden','contact'];const currentRoute=()=>allowedRoutes.includes(location.hash.slice(1))?location.hash.slice(1):'home';go(currentRoute(),{historyMode:'none',focus:false});window.addEventListener('popstate',()=>go(currentRoute(),{historyMode:'none'}));window.addEventListener('hashchange',()=>{const route=location.hash.slice(1);if(allowedRoutes.includes(route)&&!$('page-'+route).classList.contains('active'))go(route,{historyMode:'none'});});
+$('birth-home').addEventListener('change',renderHomeCards);$('birth-camps').addEventListener('change',renderCards);$('filterhome').addEventListener('click',()=>{$('birth-camps').value=$('birth-home').value;go('kampen')});$('clearfilter').addEventListener('click',()=>{$('birth-camps').value='';renderCards()});$('detail-register').addEventListener('click',()=>go('preflight'));$('checkelig').addEventListener('click',check);$('applypitch').addEventListener('click',submitEditorial);addYears();initCompare();initCampJourney();renderHomeCards();renderCards();renderEditorialFlow();setVolunteerRole('leiding');setTerrainZone('keuken');setAgendaFilter('all');setDownloadCamp('A');const allowedRoutes=['home','kampen','ouders','detail','preflight','beheer','over','historie','organisatie','anbi','steunen','kamplocatie','agenda-docs','vrijwilligers','vrijwilligers-aanmelden','contact','feedback'];const currentRoute=()=>allowedRoutes.includes(location.hash.slice(1))?location.hash.slice(1):'home';go(currentRoute(),{historyMode:'none',focus:false});window.addEventListener('popstate',()=>go(currentRoute(),{historyMode:'none'}));window.addEventListener('hashchange',()=>{const route=location.hash.slice(1);if(allowedRoutes.includes(route)&&!$('page-'+route).classList.contains('active'))go(route,{historyMode:'none'});});
 })();
 </script>
 </body></html>
