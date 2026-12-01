@@ -1296,6 +1296,14 @@ const campThemes={
  D:{title:'Spelenderwijs op avontuur',highlights:[['✨','Nieuwsgierigheid','Samen ontdekken wat een kampweek bijzonder kan maken.'],['🎨','Creativiteit','Activiteiten waarin je iets maakt en bedenkt.'],['🌿','Buiten','Lekker bewegen en samen bezig zijn.']],photos:['creatief','maaltijd','buiten-spelen','samen-plezier']},
  F:{title:'Een week vol buitenavonturen',highlights:[['🌲','Buitenavontuur','De natuur en buitenactiviteiten als inspiratie.'],['🔥','Gezelligheid','Samen bijzondere momenten beleven.'],['🤝','Samen iets doen','Een groepsgevoel om mee naar huis te nemen.']],photos:['team-spel','kampvuur','feestavond','buiten-spelen']}
 };
+/* Kies bij wisselende kamp- en terreinfoto's de juiste WebP-variant.
+   Werk srcset eerst bij zodat geen variant van de vorige foto blijft hangen. */
+function setOptimizedPhoto(image,photo,sizes){
+ const original='assets/photos/'+photo+'.webp';
+ image.srcset='assets/photos/'+photo+'-480.webp 480w, '+original+' 720w';
+ image.sizes=sizes;
+ image.src=original;
+}
 function updateDetail(){
  const c=camps.find(x=>x.code===currentCamp)||camps[0];
  const theme=campThemes[c.code]||campThemes.A;
@@ -1304,9 +1312,9 @@ function updateDetail(){
  $('detail-fact-title').textContent=c.name;
  $('detail-theme').textContent=theme.title;
  $('detail-pitch').textContent=c.length;
- $('detail-photo').src='assets/photos/'+theme.photos[0]+'.webp';
+ setOptimizedPhoto($('detail-photo'),theme.photos[0],'(max-width:720px) 100vw, (max-width:1100px) 60vw, 700px');
  $('detail-photo').alt='Algemene BJK-kampfoto als sfeerbeeld bij '+c.name;
- for(let i=1;i<=3;i++){const image=$('detail-gallery-'+i);image.src='assets/photos/'+theme.photos[i]+'.webp';image.alt='Algemene BJK-kampfoto '+i+' bij de fictieve pagina van '+c.name;}
+ for(let i=1;i<=3;i++){const image=$('detail-gallery-'+i);setOptimizedPhoto(image,theme.photos[i],'(max-width:720px) 50vw, (max-width:1100px) 30vw, 220px');image.alt='Algemene BJK-kampfoto '+i+' bij de fictieve pagina van '+c.name;}
  $('detail-highlights').innerHTML=theme.highlights.map(([icon,title,description])=>'<div class="camp-highlight"><span aria-hidden="true">'+icon+'</span><strong>'+esc(title)+'</strong><p>'+esc(description)+'</p></div>').join('');
  $('detail-pill').className='pill '+statuses[c.status][1];
  $('detail-pill').textContent=statuses[c.status][0];
@@ -1419,7 +1427,7 @@ function setTerrainZone(zone){
   const selected=button.dataset.terrainZone===zone;
   button.classList.toggle('is-selected',selected);button.setAttribute('aria-pressed',String(selected));
  });
- $('terrain-zone-photo').src='assets/photos/'+chosen.image+'.webp';
+ setOptimizedPhoto($('terrain-zone-photo'),chosen.image,'(max-width:720px) 100vw, (max-width:1100px) 50vw, 650px');
  $('terrain-zone-photo').alt=chosen.alt;
  $('terrain-zone-name').textContent=chosen.title;
  $('terrain-zone-description').textContent=chosen.description;
