@@ -491,6 +491,48 @@ header{background:#fff}
 @media(max-width:990px){.terrain-explorer{grid-template-columns:1fr}.terrain-detail{display:grid;grid-template-columns:42% 1fr}.terrain-photo{height:100%;min-height:300px}.terrain-practical-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.terrain-section{padding:34px 0 50px}.terrain-location-band,.terrain-next{display:block;padding:21px}.terrain-location-band .btn,.terrain-next .btn{margin-top:19px}.terrain-detail{display:block}.terrain-photo{height:235px;min-height:0}.terrain-drawing{min-height:360px}.terrain-hotspot{min-width:85px;max-width:125px;padding:9px}.terrain-hotspot strong{font-size:.77rem}}
 @media(max-width:480px){.terrain-visual-head{display:block}.terrain-visual-head span{display:block;margin-top:3px}.terrain-drawing{min-height:385px;margin:0 10px}.terrain-hotspot{min-width:84px;max-width:122px}.terrain-hotspot-slapen{top:16%;left:8%}.terrain-hotspot-keuken{top:12%;right:8%}.terrain-hotspot-spel{bottom:17%;right:5%}.terrain-hotspot-samen{bottom:15%;left:7%}.terrain-practical-grid{grid-template-columns:1fr}.terrain-status{padding:16px}}
+
+/* Bouwblok N – Activiteitenagenda & downloads zonder onbevestigde evenementen of bestanden */
+.agendadocs-section{background:#f7faf8;padding:44px 0 70px}
+.agendadocs-prototype-note{display:flex;align-items:flex-start;gap:15px;max-width:1020px;padding:21px 23px;border:1px solid #c5dccd;background:#ecf6ed;border-radius:16px}
+.agendadocs-prototype-note>span{font-size:1.55rem}.agendadocs-prototype-note strong{color:#20563e}.agendadocs-prototype-note p{font-size:.89rem;line-height:1.7;color:#496959;margin:6px 0 0}
+.agendadocs-sectionhead{max-width:830px;margin:42px 0 22px}
+.agendadocs-sectionhead h2,.downloads-related h2{color:#1e513b;font:800 clamp(1.7rem,2.7vw,2.35rem)/1.16 Arial,sans-serif;letter-spacing:-.03em;margin:8px 0 12px}
+.agendadocs-sectionhead p,.downloads-related p{line-height:1.72;color:#557164;margin:0}
+.agenda-filterbar{display:flex;flex-wrap:wrap;gap:10px}
+.agenda-filter{border:1px solid #c6d9cd;border-radius:999px;background:#fff;color:#2d5a41;font-size:.88rem;font-weight:770;padding:10px 17px}
+.agenda-filter:hover,.agenda-filter:focus-visible{border-color:#388b59;background:#edf8f0}.agenda-filter.is-selected{background:#245c41;color:#fff;border-color:#245c41}
+.agenda-results{font-size:.81rem;color:#67806e;margin:16px 0 13px}
+.agenda-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.agenda-event{display:flex;flex-direction:column;background:#fff;border:1px solid #d5e5dc;border-radius:16px;padding:24px;min-height:320px}
+.agenda-event[hidden]{display:none}.agenda-event-icon{font-size:1.95rem;margin-bottom:12px}
+.agenda-event-body{display:flex;flex:1;align-items:flex-start;flex-direction:column}
+.agenda-category{color:#508367;font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;font-weight:850}
+.agenda-event h3{font-size:1.29rem;color:#194d37;margin:9px 0 12px}
+.agenda-event-body>p{color:#536e60;font-size:.9rem;line-height:1.69;margin:0 0 15px}
+.agenda-event-status{margin-top:auto;border-radius:8px;background:#fff3df;color:#7f5a21;font-weight:750;font-size:.76rem;padding:8px 10px}
+.agenda-event-body .agenda-event-detail{font-size:.78rem;color:#728576;margin:11px 0 0}
+.agenda-event-body .bjk-inline-link{margin-top:13px}
+.agenda-publication-note{display:flex;align-items:flex-start;gap:13px;background:#e8f4eb;border:1px solid #c8dfcc;padding:20px;border-radius:13px;margin-top:22px}
+.agenda-publication-note>span{font-size:1.55rem}.agenda-publication-note strong{color:#245c42}.agenda-publication-note p{color:#526f5f;font-size:.88rem;line-height:1.68;margin:5px 0 0}
+.downloads-head{margin-top:60px}.downloads-picker{background:#fff;border:1px solid #d6e6db;border-radius:16px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.downloads-picker label{font-size:1rem;font-weight:820;color:#22583f}.downloads-picker p{font-size:.89rem;color:#61786a;margin:5px 0 0}
+.downloads-picker select{min-width:215px;border-radius:10px;border:1px solid #aebfb4;background:#fff;color:#214d38;padding:12px 15px}
+.downloads-choice-note{color:#64796c;font-size:.85rem;line-height:1.55;margin:13px 0 15px}
+.downloads-list{display:grid;gap:11px}
+.download-row{background:#fff;border:1px solid #d6e6db;border-radius:14px;display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:17px;align-items:center;padding:21px 22px}
+.download-icon{font-size:1.85rem}.download-row h3{color:#1d523b;font-size:1.12rem;margin:0 0 7px}.download-row p{color:#5d7768;font-size:.87rem;line-height:1.6;margin:0}
+.download-status{font-size:.76rem;border-radius:8px;background:#f7f1e3;color:#7e6030;font-weight:750;padding:9px 11px;text-align:center;white-space:nowrap}
+.downloads-trust-note{display:flex;align-items:flex-start;gap:14px;margin:18px 0 0;border-radius:12px;background:#f0f5f2;padding:18px 20px}
+.downloads-trust-note>span{font-size:1.5rem}.downloads-trust-note strong{color:#235841}.downloads-trust-note p{font-size:.87rem;line-height:1.65;color:#5a7264;margin:5px 0 0}
+.downloads-related{background:#e8f4ec;border:1px solid #c9dece;border-radius:18px;padding:27px 29px;margin-top:37px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.downloads-related-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;max-width:520px;flex-shrink:0}
+.agendadocs-next{margin-top:22px;background:#fff;border-left:4px solid #83b399;padding:19px 21px;border-radius:9px}
+.agendadocs-next strong{color:#27533e}.agendadocs-next p{margin:6px 0 0;color:#557366;font-size:.88rem;line-height:1.72}
+@media(max-width:1020px){.downloads-related{display:block}.downloads-related-actions{margin-top:22px;justify-content:flex-start;max-width:none}}
+@media(max-width:900px){.agenda-event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.agendadocs-section{padding:34px 0 50px}.agenda-event-grid{grid-template-columns:1fr}.agenda-event{min-height:0}.downloads-picker{display:block}.downloads-picker select{margin-top:18px;width:100%;min-width:0}.download-row{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:18px}.download-status{grid-column:2;justify-self:start;white-space:normal}.downloads-related{padding:22px}.downloads-related-actions .btn{width:100%}.agendadocs-prototype-note{padding:17px}.agenda-filter{padding:10px 14px}}
+
 </style>
 </head>
 <body>
@@ -586,7 +628,7 @@ header{background:#fff}
 </div>
     <div id="page-ouders" class="page">
 <div class="pagehead"><div class="container"><span class="eyebrow">Voor ouders en verzorgers</span><h1>Goed voorbereid op kamp</h1><p>Een kampweek is iets om naar uit te kijken. Van de eerste keer op kamp tot vragen over vervoer en de paklijst: hier staat de belangrijkste informatie overzichtelijk bij elkaar.</p></div></div>
-<section class="parents-hero"><div class="container parents-split"><div><span class="eyebrow">Fijn om te weten</span><h2>Vol vertrouwen op avontuur</h2><p>Een eerste kampweek kan spannend zijn. Ontdek hoe je je samen kunt voorbereiden, welke onderwerpen belangrijk zijn en waar BJK de definitieve informatie nog aan moet vullen.</p><p>Details over begeleiding, vervoer, zorg en aanmelden worden vóór de definitieve website gecontroleerd door de verantwoordelijke BJK-rollen.</p><div class="actions"><button class="btn btn-primary" id="parent-to-faq">Veelgestelde vragen ↓</button><button class="btn btn-secondary" data-route="kampen">Bekijk kampen →</button><button class="btn btn-secondary" data-route="kamplocatie">Bekijk het terrein →</button></div></div><figure class="parents-image"><img src="assets/photos/samen-plezier.webp" alt="Deelnemers beleven samen een gezellige activiteit tijdens het kamp" loading="lazy" width="720" height="580"><figcaption>Spelen, ontdekken en nieuwe vrienden maken.</figcaption></figure></div></section>
+<section class="parents-hero"><div class="container parents-split"><div><span class="eyebrow">Fijn om te weten</span><h2>Vol vertrouwen op avontuur</h2><p>Een eerste kampweek kan spannend zijn. Ontdek hoe je je samen kunt voorbereiden, welke onderwerpen belangrijk zijn en waar BJK de definitieve informatie nog aan moet vullen.</p><p>Details over begeleiding, vervoer, zorg en aanmelden worden vóór de definitieve website gecontroleerd door de verantwoordelijke BJK-rollen.</p><div class="actions"><button class="btn btn-primary" id="parent-to-faq">Veelgestelde vragen ↓</button><button class="btn btn-secondary" data-route="kampen">Bekijk kampen →</button><button class="btn btn-secondary" data-route="kamplocatie">Bekijk het terrein →</button><button class="btn btn-secondary" data-route="agenda-docs">Agenda & downloads →</button></div></div><figure class="parents-image"><img src="assets/photos/samen-plezier.webp" alt="Deelnemers beleven samen een gezellige activiteit tijdens het kamp" loading="lazy" width="720" height="580"><figcaption>Spelen, ontdekken en nieuwe vrienden maken.</figcaption></figure></div></section>
 <section class="parents-categories"><div class="container"><div class="section-intro"><div><span class="eyebrow">Alles op een rij</span><h2>Waarover wil je meer weten?</h2><p>Kies een onderwerp om direct naar het bijbehorende antwoord te gaan.</p></div></div><div class="parent-topic-grid">
 <button class="parent-topic" data-faq-target="faq-eerste"><span aria-hidden="true">🌟</span><strong>Eerste keer op kamp</strong><small>Voorbereiding en heimwee</small></button>
 <button class="parent-topic" data-faq-target="faq-veilig"><span aria-hidden="true">🛡️</span><strong>Veiligheid</strong><small>Begeleiding en afspraken</small></button>
@@ -601,7 +643,7 @@ header{background:#fff}
 <details id="faq-veilig"><summary>Hoe zijn de begeleiding en veiligheid geregeld?</summary><div class="answer"><p>De actuele afspraken over leiding, toezicht, veiligheid en bereikbaarheid worden nog door BJK gevalideerd. We publiceren op deze testwebsite bewust geen onbevestigde garanties of aantallen begeleiders.</p></div></details>
 <details id="faq-zorg"><summary>Wat als mijn kind medicatie gebruikt of een allergie heeft?</summary><div class="answer"><p>Stem dit tijdig af met de kamporganisatie. BJK legt nog vast welke gegevens nodig zijn, hoe ze veilig worden doorgegeven en wie ze mag inzien. <strong>Vul hier geen medische gegevens of persoonsgegevens in.</strong></p></div></details>
 <details id="faq-vervoer"><summary>Hoe werkt het vervoer naar en van het kamp?</summary><div class="answer"><p>Opstapplaatsen, tijden en vervoersafspraken worden per kamp en seizoen bevestigd. De fictieve datums op deze testwebsite zijn geen officiële vertrekgegevens.</p><button class="bjk-inline-link" type="button" data-route="kamplocatie">Bekijk het terreinconcept →</button></div></details>
-<details id="faq-paklijst"><summary>Waar vind ik de paklijst?</summary><div class="answer"><p>Per kamp komt er een duidelijke paklijst, waar mogelijk ook als download. De juiste actuele versie wordt geplaatst nadat BJK die heeft vrijgegeven.</p></div></details>
+<details id="faq-paklijst"><summary>Waar vind ik de paklijst?</summary><div class="answer"><p>Per kamp komt er een duidelijke paklijst, waar mogelijk ook als download. De juiste actuele versie wordt geplaatst nadat BJK die heeft vrijgegeven.</p><button class="bjk-inline-link" type="button" data-route="agenda-docs">Bekijk de documentplekken per kamp →</button></div></details>
 <details id="faq-prijs"><summary>Wat kost een kampweek en wat zit bij de prijs inbegrepen?</summary><div class="answer"><p>De officiële prijzen en de onderdelen die daaronder vallen, moeten per kamp voor het betreffende seizoen worden vastgesteld. Tot dat moment tonen we geen bedragen of toezeggingen over wat inbegrepen is.</p></div></details>
 <details><summary>Hoe meld ik mijn kind aan?</summary><div class="answer"><p>Je kunt nu de demonstratie van aanmelden doorlopen. Er vindt nog geen echte inschrijving of betaling plaats. De definitieve aanmeldprocedure volgt na goedkeuring.</p><button class="bjk-inline-link" data-route="preflight">Bekijk aanmelden →</button></div></details>
 <details><summary>Kan ik een inschrijving aanpassen of annuleren?</summary><div class="answer"><p>De voorwaarden en eventuele termijnen voor aanpassen, annuleren en terugbetaling moeten nog officieel worden gecontroleerd. De definitieve website toont de geldende afspraken.</p></div></details>
@@ -623,6 +665,72 @@ header{background:#fff}
 
 
 
+
+<div id="page-agenda-docs" class="page">
+  <div class="pagehead"><div class="container">
+    <span class="eyebrow">BJK ontdekken · praktische informatie</span>
+    <h1>Activiteitenagenda & downloads</h1>
+    <p>Waar kun je BJK tegenkomen en welke documenten heb je nodig voor een kampweek? Bekijk hoe we nieuws over activiteiten en handige downloads overzichtelijk bij elkaar kunnen brengen.</p>
+  </div></div>
+  <section class="agendadocs-section"><div class="container">
+    <div class="agendadocs-prototype-note" role="note"><span aria-hidden="true">🧭</span><div>
+      <strong>Ontwerpvoorbeeld – geen bevestigde activiteiten of documenten</strong>
+      <p>De getoonde agenda-items zijn uitsluitend voorbeelden van hoe toekomstige activiteiten gepresenteerd kunnen worden. Er zijn hier geen officiële datums, locaties of evenementen gepubliceerd. Paklijsten en flyers worden pas downloadbaar zodra BJK de juiste actuele versies heeft vrijgegeven.</p>
+    </div></div>
+    <div class="agendadocs-sectionhead"><span class="eyebrow">BJK agenda</span><h2>Waar kunnen we BJK tegenkomen?</h2><p>Met dit overzicht kan BJK later evenementen, kennismakingsmomenten en vrijwilligersactiviteiten delen. De onderstaande kaarten tonen alleen het ontwerp.</p></div>
+    <div class="agenda-filterbar" aria-label="Filter de voorbeeldactiviteiten">
+      <button type="button" class="agenda-filter is-selected" data-agenda-filter="all" aria-pressed="true">Alles</button>
+      <button type="button" class="agenda-filter" data-agenda-filter="ouders" aria-pressed="false">Ouders & kinderen</button>
+      <button type="button" class="agenda-filter" data-agenda-filter="vrijwilligers" aria-pressed="false">Vrijwilligers</button>
+      <button type="button" class="agenda-filter" data-agenda-filter="in-de-regio" aria-pressed="false">BJK in de regio</button>
+    </div>
+    <p class="agenda-results" id="agenda-results" role="status" aria-live="polite">3 ontwerpvoorbeelden zichtbaar · 0 bevestigde activiteiten</p>
+    <div class="agenda-event-grid">
+      <article class="agenda-event" data-agenda-item="ouders">
+        <div class="agenda-event-icon" aria-hidden="true">🎒</div>
+        <div class="agenda-event-body"><span class="agenda-category">Ouders & kinderen</span><h3>Informatiebijeenkomst</h3>
+        <p>Voorbeeld van een activiteit waarbij nieuwe ouders en deelnemers kennis kunnen maken met de kampen en vragen kunnen stellen.</p>
+        <span class="agenda-event-status">Voorbeeld · niet ingepland</span><p class="agenda-event-detail">Datum en locatie niet vastgesteld</p></div>
+      </article>
+      <article class="agenda-event" data-agenda-item="vrijwilligers">
+        <div class="agenda-event-icon" aria-hidden="true">🤝</div>
+        <div class="agenda-event-body"><span class="agenda-category">Vrijwilligers</span><h3>Kennismakingsmoment</h3>
+        <p>Voorbeeld van een bijeenkomst om te ontdekken hoe je als kampleiding, EHBO'er of achter de schermen kunt bijdragen.</p>
+        <span class="agenda-event-status">Voorbeeld · niet ingepland</span><p class="agenda-event-detail">Datum en locatie niet vastgesteld</p>
+        <button type="button" class="bjk-inline-link" data-route="vrijwilligers-aanmelden">Ontdek de vrijwilligersrollen →</button></div>
+      </article>
+      <article class="agenda-event" data-agenda-item="in-de-regio">
+        <div class="agenda-event-icon" aria-hidden="true">📍</div>
+        <div class="agenda-event-body"><span class="agenda-category">BJK in de regio</span><h3>BJK op een evenement</h3>
+        <p>Voorbeeld van een agenda-item voor een activiteit waar BJK in de toekomst mogelijk aanwezig kan zijn.</p>
+        <span class="agenda-event-status">Voorbeeld · niet ingepland</span><p class="agenda-event-detail">Geen evenement of deelname bevestigd</p></div>
+      </article>
+    </div>
+    <div class="agenda-publication-note"><span aria-hidden="true">📌</span><div><strong>Wat komt hier straks te staan?</strong><p>Alleen door BJK bevestigde activiteiten, met datum, tijd, plaats, doelgroep, eventuele aanmelding en een bronhouder. Afgelopen evenementen verdwijnen uit het actuele overzicht en kunnen indien gewenst worden gearchiveerd.</p></div></div>
+
+    <div class="agendadocs-sectionhead downloads-head"><span class="eyebrow">Voorbereid op kamp</span><h2>Handige downloads per kamp</h2><p>De juiste paklijst, informatiebrief en flyer worden later gekoppeld aan het gekozen kamp. Zo voorkomen we dat ouders per ongeluk een verouderde versie downloaden.</p></div>
+    <div class="downloads-picker">
+      <div><label for="download-camp-select">Voor welk kamp zoek je documenten?</label><p>Maak een keuze om de documentplekken voor dat kamp te bekijken.</p></div>
+      <select id="download-camp-select" aria-describedby="download-camp-hint"><option value="A">Kamp A</option><option value="B">Kamp B</option><option value="C">Kamp C</option><option value="D">Kamp D</option><option value="F">Kamp F</option></select>
+    </div>
+    <p class="downloads-choice-note" id="download-camp-hint">De kampkeuze is alleen voor de demonstratie. De documenten zijn nog niet beschikbaar.</p>
+    <div class="downloads-list" aria-live="polite">
+      <div class="download-row"><span class="download-icon" aria-hidden="true">🎒</span><div><h3>Paklijst <span class="download-selected-camp">Kamp A</span></h3><p>Wat je meeneemt en welke spullen je thuis kunt laten. De juiste lijst moet nog worden aangeleverd en gecontroleerd.</p></div><span class="download-status">Nog niet vrijgegeven</span></div>
+      <div class="download-row"><span class="download-icon" aria-hidden="true">✉️</span><div><h3>Informatiebrief <span class="download-selected-camp">Kamp A</span></h3><p>Praktische bijzonderheden, aankomst- en vertrekafspraken, zodra die voor het betreffende kamp zijn bevestigd.</p></div><span class="download-status">Nog niet vrijgegeven</span></div>
+      <div class="download-row"><span class="download-icon" aria-hidden="true">📄</span><div><h3>Flyer <span class="download-selected-camp">Kamp A</span></h3><p>Een compacte, goedgekeurde samenvatting om te bewaren of te delen. De actuele versie moet nog worden aangeleverd.</p></div><span class="download-status">Nog niet vrijgegeven</span></div>
+    </div>
+    <div class="downloads-trust-note"><span aria-hidden="true">🔒</span><div><strong>Bewust geen lege of onjuiste downloadknoppen</strong><p>Pas na controle door de kamp-/hoofdleiding en redactionele vrijgave tonen we echte downloadlinks. Interne Excel-aanleversjablonen horen niet bij de publieke ouderdownloads.</p></div></div>
+    <div class="downloads-related">
+      <div><span class="eyebrow">Meer informatie</span><h2>Misschien zoek je iets anders</h2><p>Voor vragen over de kampvoorbereiding en officiële stichtingdocumenten vind je hieronder de juiste plek.</p></div>
+      <div class="downloads-related-actions">
+        <button type="button" class="btn btn-primary" data-route="ouders">Informatie voor ouders →</button>
+        <button type="button" class="btn btn-secondary" data-route="anbi">ANBI & statuten →</button>
+        <button type="button" class="btn btn-secondary" data-route="contact">Contact →</button>
+      </div>
+    </div>
+    <div class="agendadocs-next"><strong>Input gevraagd aan BJK</strong><p>PR: bevestigde activiteiten en publiceerbare flyers. Kamp-/hoofdleiding: paklijst en informatiebrief per kamp. Bestuur: kaders voor externe evenementen en formele publicaties. Per bestand of activiteit zijn een bronhouder, geldige versie en controledatum nodig.</p></div>
+  </div></section>
+</div>
 <div id="page-kamplocatie" class="page">
   <div class="pagehead"><div class="container">
     <button class="btn btn-outline" type="button" data-route="over" style="margin-bottom:18px">← Terug naar Over BJK</button>
@@ -1019,7 +1127,7 @@ header{background:#fff}
   <p class="review-footnote">Gebruik het Excelbestand voor de kamporganisatie en de bevoegde BJK-rollen. Het invulbestand mag geen deelnemersgegevens, medische informatie of persoonsgebonden kindgegevens bevatten. Publicatie en verwerking van echte inschrijvingen zijn niet beschikbaar in deze prototypeomgeving.</p>
 </div><div class="admin-card is-hidden" id="admin-roles"><h3>Wie mag wat beheren?</h3><table class="admin-table"><thead><tr><th>Rol</th><th>Wel</th><th>Niet standaard</th></tr></thead><tbody><tr><td>PR / content</td><td>Teksten, beelden, nieuws</td><td>Kindgegevens, capaciteiten</td></tr><tr><td>Kampbronhouder</td><td>Kampbeschrijvingen en validatie</td><td>Volledige aanmeldadministratie</td></tr><tr><td>Aanmeldbureau</td><td>Procesvelden binnen mandaat</td><td>Onbeperkt contentbeheer</td></tr><tr><td>Bestuur / privacy</td><td>Beleid en goedkeuring</td><td>Dagelijks redigeren</td></tr></tbody></table></div></div></div></div></section></div>
   </main>
-  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#historie" data-route="historie">Geschiedenis</a></p><p><a href="#organisatie" data-route="organisatie">Organisatie & teams</a></p><p><a href="#steunen" data-route="steunen">Steun BJK</a></p><p><a href="#kamplocatie" data-route="kamplocatie">Kamplocatie & terrein</a></p><p><a href="#anbi" data-route="anbi">ANBI, statuten & documenten</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#vrijwilligers-aanmelden" data-route="vrijwilligers-aanmelden">Vrijwilligersroute</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok M · December 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
+  <footer><div class="container"><div class="footcols"><div><strong>BJK Website 2.0 — prototype v0.2</strong><p class="foottext">Een mogelijke nieuwe online ervaring voor ouders, deelnemers en vrijwilligers. Dit is een interactief prototype; niet de officiële BJK-website.</p></div><div><strong>Ontdek</strong><p><a href="#kampen" data-route="kampen">Kampen</a></p><p><a href="#ouders" data-route="ouders">Voor ouders</a></p><p><a href="#over" data-route="over">Over BJK</a></p><p><a href="#historie" data-route="historie">Geschiedenis</a></p><p><a href="#organisatie" data-route="organisatie">Organisatie & teams</a></p><p><a href="#steunen" data-route="steunen">Steun BJK</a></p><p><a href="#kamplocatie" data-route="kamplocatie">Kamplocatie & terrein</a></p><p><a href="#agenda-docs" data-route="agenda-docs">Activiteitenagenda & downloads</a></p><p><a href="#anbi" data-route="anbi">ANBI, statuten & documenten</a></p><p><a href="#vrijwilligers" data-route="vrijwilligers">Word vrijwilliger</a></p><p><a href="#vrijwilligers-aanmelden" data-route="vrijwilligers-aanmelden">Vrijwilligersroute</a></p><p><a href="#contact" data-route="contact">Contact</a></p></div><div><strong>Voor het websiteteam</strong><p><a href="#beheer" data-route="beheer">Bekijk beheerpreview</a></p><p>Ontwerp v0.2 · Bouwblok N · December 2026</p></div></div><div class="footerbottom">⚠️ Alleen ter beoordeling. Alle 2027-kampdatums, toelatingsgrenzen, prijzen en statussen zijn fictief. Geen echte inschrijvingen, betalingen of gegevensopslag. Website 1.0 is niet gewijzigd.</div></div></footer>
 <script>
 (function(){
 'use strict';
@@ -1177,6 +1285,25 @@ function publishEditorial(){
  $('adminpitch').value=camps[0].pitch;renderHomeCards();renderCards();renderEditorialFlow();
  setFlowMessage('workflow-message','Demo-publicatie voltooid: de Kamp A-kaart toont nu de nieuwe tekst in deze browser. Herladen maakt dit ongedaan.','good');
 }
+
+const agendaFilterLabels={all:'3 ontwerpvoorbeelden zichtbaar',ouders:'1 ontwerpvoorbeeld voor ouders & kinderen zichtbaar',vrijwilligers:'1 ontwerpvoorbeeld voor vrijwilligers zichtbaar','in-de-regio':'1 ontwerpvoorbeeld voor BJK in de regio zichtbaar'};
+function setAgendaFilter(category){
+ if(!Object.prototype.hasOwnProperty.call(agendaFilterLabels,category))category='all';
+ document.querySelectorAll('[data-agenda-filter]').forEach(btn=>{
+  const selected=btn.dataset.agendaFilter===category;
+  btn.classList.toggle('is-selected',selected);
+  btn.setAttribute('aria-pressed',String(selected));
+ });
+ document.querySelectorAll('[data-agenda-item]').forEach(card=>{card.hidden=category!=='all'&&card.dataset.agendaItem!==category});
+ $('agenda-results').textContent=agendaFilterLabels[category]+' · 0 bevestigde activiteiten';
+}
+function setDownloadCamp(code){
+ const allowed=['A','B','C','D','F'];
+ if(!allowed.includes(code))code='A';
+ $('download-camp-select').value=code;
+ document.querySelectorAll('.download-selected-camp').forEach(label=>{label.textContent='Kamp '+code});
+ $('download-camp-hint').textContent='Je bekijkt de documentplekken voor Kamp '+code+'. Er zijn voor dit kamp nog geen vrijgegeven bestanden gekoppeld.';
+}
 const terrainZones={
  keuken:{title:'Keuken & maaltijden',image:'maaltijd',alt:'Algemene BJK-sfeerfoto van samen eten; geen bevestiging van de plaats op het terrein',description:'Een kampweek is ook samen eten en praktische dingen regelen. Later kunnen we hier de werkelijke keukenvoorziening en afspraken over maaltijden toelichten.',pending:'De daadwerkelijke voorzieningen, dieetafspraken en foto’s worden door de kamporganisatie gecontroleerd.'},
  slapen:{title:'Slapen op kamp',image:'hero-kamp',alt:'Algemeen BJK-sfeerbeeld van het kamp; geen afbeelding van een bevestigde slaapplek',description:'Waar kinderen slapen en hoe de kampovernachtingen zijn georganiseerd, vragen veel ouders zich af. Deze plek is een voorbeeld van de toekomstige uitleg.',pending:'Type verblijf, indeling, begeleiding en beeldmateriaal moeten door BJK worden bevestigd.'},
@@ -1265,15 +1392,16 @@ document.querySelectorAll('[data-faq-target]').forEach(btn=>btn.addEventListener
  const detail=document.getElementById(btn.dataset.faqTarget);
  if(detail){detail.open=true;detail.scrollIntoView({behavior:'smooth',block:'center'});}
 }));
-document.addEventListener('click',e=>{const link=e.target.closest('[data-route]');if(link){e.preventDefault();if(link.dataset.volStart)setVolunteerRole(link.dataset.volStart);go(link.dataset.route);return}const vol=e.target.closest('[data-vol-role]');if(vol){setVolunteerRole(vol.dataset.volRole);return}const zone=e.target.closest('[data-terrain-zone]');if(zone){setTerrainZone(zone.dataset.terrainZone);return}const alt=e.target.closest('[data-demo-camp]');if(alt){currentCamp=alt.dataset.demoCamp;updateDetail();return}const camp=e.target.closest('[data-camp]');if(camp){currentCamp=camp.dataset.camp;go('detail');return}const anbiJump=e.target.closest('[data-anbi-target]');if(anbiJump){const target=document.getElementById(anbiJump.dataset.anbiTarget);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});return}const orgJump=e.target.closest('[data-org-target]');if(orgJump){const section=document.getElementById(orgJump.dataset.orgTarget);if(section)section.scrollIntoView({behavior:'smooth',block:'start'});return}const admin=e.target.closest('[data-admin]');if(admin)switchAdmin(admin.dataset.admin)});
+document.addEventListener('click',e=>{const link=e.target.closest('[data-route]');if(link){e.preventDefault();if(link.dataset.volStart)setVolunteerRole(link.dataset.volStart);go(link.dataset.route);return}const vol=e.target.closest('[data-vol-role]');if(vol){setVolunteerRole(vol.dataset.volRole);return}const zone=e.target.closest('[data-terrain-zone]');if(zone){setTerrainZone(zone.dataset.terrainZone);return}const filter=e.target.closest('[data-agenda-filter]');if(filter){setAgendaFilter(filter.dataset.agendaFilter);return}const alt=e.target.closest('[data-demo-camp]');if(alt){currentCamp=alt.dataset.demoCamp;updateDetail();return}const camp=e.target.closest('[data-camp]');if(camp){currentCamp=camp.dataset.camp;go('detail');return}const anbiJump=e.target.closest('[data-anbi-target]');if(anbiJump){const target=document.getElementById(anbiJump.dataset.anbiTarget);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});return}const orgJump=e.target.closest('[data-org-target]');if(orgJump){const section=document.getElementById(orgJump.dataset.orgTarget);if(section)section.scrollIntoView({behavior:'smooth',block:'start'});return}const admin=e.target.closest('[data-admin]');if(admin)switchAdmin(admin.dataset.admin)});
 $('mobilemenu').addEventListener('click',()=>{const open=$('topnav').classList.toggle('open');$('mobilemenu').setAttribute('aria-expanded',String(open));$('mobilemenu').setAttribute('aria-label',open?'Verberg navigatie':'Toon navigatie')});
 $('review-camp-select').addEventListener('change',renderCampReview);
+$('download-camp-select').addEventListener('change',e=>setDownloadCamp(e.target.value));
 $('workflow-role').addEventListener('change',()=>{renderEditorialFlow();setFlowMessage('workflow-message','De rol is uitsluitend voor de demonstratie gewijzigd. Er zijn geen echte toegangsrechten toegekend.');});
 $('workflow-approve').addEventListener('click',()=>decideEditorial(true));
 $('workflow-reject').addEventListener('click',()=>decideEditorial(false));
 $('workflow-publish').addEventListener('click',publishEditorial);
 
-$('birth-home').addEventListener('change',renderHomeCards);$('birth-camps').addEventListener('change',renderCards);$('filterhome').addEventListener('click',()=>{$('birth-camps').value=$('birth-home').value;go('kampen')});$('clearfilter').addEventListener('click',()=>{$('birth-camps').value='';renderCards()});$('detail-register').addEventListener('click',()=>go('preflight'));$('checkelig').addEventListener('click',check);$('applypitch').addEventListener('click',submitEditorial);addYears();initCompare();initCampJourney();renderHomeCards();renderCards();renderEditorialFlow();setVolunteerRole('leiding');setTerrainZone('keuken');const allowedRoutes=['home','kampen','ouders','detail','preflight','beheer','over','historie','organisatie','anbi','steunen','kamplocatie','vrijwilligers','vrijwilligers-aanmelden','contact'];const currentRoute=()=>allowedRoutes.includes(location.hash.slice(1))?location.hash.slice(1):'home';go(currentRoute(),{historyMode:'none',focus:false});window.addEventListener('popstate',()=>go(currentRoute(),{historyMode:'none'}));window.addEventListener('hashchange',()=>{const route=location.hash.slice(1);if(allowedRoutes.includes(route)&&!$('page-'+route).classList.contains('active'))go(route,{historyMode:'none'});});
+$('birth-home').addEventListener('change',renderHomeCards);$('birth-camps').addEventListener('change',renderCards);$('filterhome').addEventListener('click',()=>{$('birth-camps').value=$('birth-home').value;go('kampen')});$('clearfilter').addEventListener('click',()=>{$('birth-camps').value='';renderCards()});$('detail-register').addEventListener('click',()=>go('preflight'));$('checkelig').addEventListener('click',check);$('applypitch').addEventListener('click',submitEditorial);addYears();initCompare();initCampJourney();renderHomeCards();renderCards();renderEditorialFlow();setVolunteerRole('leiding');setTerrainZone('keuken');setAgendaFilter('all');setDownloadCamp('A');const allowedRoutes=['home','kampen','ouders','detail','preflight','beheer','over','historie','organisatie','anbi','steunen','kamplocatie','agenda-docs','vrijwilligers','vrijwilligers-aanmelden','contact'];const currentRoute=()=>allowedRoutes.includes(location.hash.slice(1))?location.hash.slice(1):'home';go(currentRoute(),{historyMode:'none',focus:false});window.addEventListener('popstate',()=>go(currentRoute(),{historyMode:'none'}));window.addEventListener('hashchange',()=>{const route=location.hash.slice(1);if(allowedRoutes.includes(route)&&!$('page-'+route).classList.contains('active'))go(route,{historyMode:'none'});});
 })();
 </script>
 </body></html>
