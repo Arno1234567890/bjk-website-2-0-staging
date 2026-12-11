@@ -659,7 +659,7 @@ def import_preview():
         if file.filename.lower().endswith('.json'):
             records=json.loads(content)
         else:
-            reader=csv.DictReader(io.StringIO(content),delimiter=';' if ';' in content.split('\\n')[0] else ',')
+            reader=csv.DictReader(io.StringIO(content),delimiter=';' if ';' in content.splitlines()[0] else ',')
             records=list(reader)
     except (UnicodeDecodeError,json.JSONDecodeError,csv.Error):
         return fail('Importbestand is ongeldig of niet UTF-8')
