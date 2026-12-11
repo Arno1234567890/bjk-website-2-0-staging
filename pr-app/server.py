@@ -11,6 +11,7 @@ from datetime import datetime, date, timedelta, timezone
 from functools import wraps
 from pathlib import Path
 from flask import Flask, request, jsonify, g, make_response, send_from_directory, abort
+from flask.json.provider import DefaultJSONProvider
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.exceptions import HTTPException
 from psycopg import connect
@@ -21,6 +22,14 @@ from flask_limiter.util import get_remote_address
 
 ROOT = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder=None)
+class ISOJSONProvider(DefaultJSONProvider):
+    def default(self, value):
+        if isinstance(value, (date, datetime)):
+            return value.isoformat()
+        if isinstance(value, uuid.UUID):
+            return str(value)
+        return super().default(value)
+app.json = ISOJSONProvider(app)
 app.config['MAX_CONTENT_LENGTH'] = 6 * 1024 * 1024
 limiter = Limiter(get_remote_address, app=app, default_limits=['300 per hour'], storage_uri='memory://')
 COOKIE = 'bjk_pr_session'
