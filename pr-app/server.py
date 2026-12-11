@@ -56,6 +56,8 @@ def db():
 
 def q(sql, params=(), one=False):
     cur = db().execute(sql, params)
+    if cur.description is None:
+        return None
     return cur.fetchone() if one else cur.fetchall()
 
 def changes(actor, entity, entity_id, operation, before=None, after=None):
