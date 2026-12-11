@@ -115,7 +115,9 @@ def origin_guard():
             return fail('Herkomst ontbreekt', 403)
         from urllib.parse import urlparse
         u = urlparse(origin)
-        if u.hostname != PUBLIC_HOST and not (not PRODUCTION and u.hostname in ('localhost', '127.0.0.1')):
+        allowed_hosts = {PUBLIC_HOST.lower(), (os.environ.get('RENDER_EXTERNAL_HOSTNAME') or '').lower()}
+        local_dev = not PRODUCTION and u.hostname in ('localhost', '127.0.0.1')
+        if not (local_dev or (u.scheme == 'https' and u.hostname in allowed_hosts)):
             return fail('Ongeldige herkomst', 403)
 
 def auth(fn):

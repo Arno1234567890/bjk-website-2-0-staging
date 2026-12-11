@@ -8,6 +8,8 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn server:app --workers 2 --bind 0.0.0.0:$PORT
     healthCheckPath: /health
+    domains:
+      - pr.bjk.hellemons.tech
     autoDeployTrigger: commit
     envVars:
       - key: DATABASE_URL
@@ -18,3 +20,5 @@ services:
         generateValue: true
       - key: NODE_ENV
         value: production
+      - key: PUBLIC_HOSTNAME
+        value: pr.bjk.hellemons.tech
