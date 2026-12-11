@@ -7,7 +7,7 @@
 <button data-tab="decisions">◇ <span>Besluiten</span></button>
 <button data-tab="groups">▧ <span>Werkgroepen</span></button>
 <button data-tab="management" class="admin-only">⚙ <span>Beheer</span></button>
-</nav><div class="account"><div id="accountName"></div><div id="accountRole"></div><button id="logout" class="outline">Uitloggen</button></div></aside>
+</nav><div class="account"><div id="accountName"></div><div id="accountRole"></div><button id="changePassword" class="outline" type="button">Wachtwoord wijzigen</button><button id="logout" class="outline">Uitloggen</button></div></aside>
 <main class="main"><header class="top"><div><h1 id="heading">Gezamenlijke tijdlijn</h1><p class="muted">Betuwse Jeugdkampen · PR-projectmanagement</p></div><div class="top-actions"><button id="refresh" class="btn">↻ Vernieuwen</button><button id="newTask" class="btn primary">+ Nieuwe actie</button></div></header>
 <div id="banner" class="banner hidden"></div>
 <section id="metrics" class="metrics"></section>
@@ -40,4 +40,11 @@
 </div><div class="form-actions"><button id="archiveTask" type="button" class="btn danger admin-only">Archiveren</button><button id="saveTask" type="submit" class="btn primary">Actie opslaan</button></div></form>
 <div id="extraDetail" class="hidden"><hr><h3>Opmerkingen</h3><div id="commentList"></div><form id="commentForm"><textarea id="commentText" placeholder="Voeg een opmerking toe" required></textarea><button type="submit" class="btn">Opmerking plaatsen</button></form><hr><h3>Bijlagen (max. 5 MB)</h3><div id="fileList"></div><form id="fileForm"><input id="fileInput" type="file" accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png,.csv,.txt"><button type="submit" class="btn">Bestand uploaden</button></form><hr><h3>Wijzigingshistorie</h3><div id="historyList"></div></div>
 <p id="formError" class="error" role="alert"></p></div></div>
+<div id="passwordModal" class="scrim hidden"><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="passwordModalHeading">
+<div class="section-head"><h2 id="passwordModalHeading">Wachtwoord wijzigen</h2><button id="closePasswordModal" type="button" class="btn" aria-label="Sluiten">✕</button></div>
+<p class="muted">Na het wijzigen van je wachtwoord moet je opnieuw inloggen. Beheerders moeten ook hun authenticator-code invoeren.</p>
+<form id="passwordForm"><div class="field"><label for="currentPassword">Huidig wachtwoord</label><input id="currentPassword" type="password" required autocomplete="current-password"></div>
+<div class="field"><label for="newPassword">Nieuw wachtwoord (minimaal 12 tekens)</label><input id="newPassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div>
+<div class="field"><label for="confirmPassword">Herhaal nieuw wachtwoord</label><input id="confirmPassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div>
+<p class="error" role="alert" id="passwordError"></p><div class="form-actions"><button type="submit" class="btn primary">Wachtwoord opslaan</button></div></form></div></div>
 <div class="toast hidden" id="toast" role="status"></div><script src="/assets/app.js" defer></script></body></html>

@@ -67,6 +67,30 @@ byId('authForm').addEventListener('submit',async e=>{
  }catch(err){byId('authError').textContent=err.message}
 });
 async function showApp(){byId('auth').classList.add('hidden');byId('app').classList.remove('hidden');byId('accountName').textContent=state.user.name;byId('accountRole').textContent=state.user.role==='admin'?'Portaalbeheerder':'PR-lid';document.querySelectorAll('.admin-only').forEach(e=>e.classList.toggle('hidden',state.user.role!=='admin'));await loadAll();setTab('timeline')}
+
+// Personal account security. This form never sends credentials to any third party.
+byId('changePassword').addEventListener('click',()=>{
+ byId('passwordError').textContent='';
+ byId('passwordForm').reset();
+ byId('passwordModal').classList.remove('hidden');
+ byId('currentPassword').focus();
+});
+byId('closePasswordModal').addEventListener('click',()=>byId('passwordModal').classList.add('hidden'));
+byId('passwordForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const current=byId('currentPassword').value, next=byId('newPassword').value;
+ if(next!==byId('confirmPassword').value){
+  byId('passwordError').textContent='De nieuwe wachtwoorden komen niet overeen.';
+  return;
+ }
+ try{
+  await api('/api/password/change',{method:'POST',body:{current_password:current,new_password:next}});
+  byId('passwordForm').reset();
+  location.reload();
+ }catch(err){
+  byId('passwordError').textContent=err.message;
+ }
+});
 byId('logout').onclick=async()=>{try{await api('/api/logout',{method:'POST'})}catch{}location.reload()};
 byId('refresh').onclick=()=>loadAll();
 async function loadAll(){try{const [g,t,d]=await Promise.all([api('/api/groups'),api('/api/tasks'),api('/api/decisions')]);state.groups=g.groups;state.tasks=t.tasks;state.decisions=d.decisions;const gf=byId('groupFilter'),current=gf.value;gf.innerHTML='<option value="">Alle werkgroepen</option>'+state.groups.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');gf.value=current;byId('taskGroup').innerHTML=state.groups.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');let needs=state.tasks.filter(x=>x.validation==='needs_review').length;byId('banner').classList.toggle('hidden',!needs);if(needs)byId('banner').textContent=needs+' geïmporteerde acties wachten op een inhoudelijke controle. De planningsstatus is niet automatisch actueel.';render();if(state.user.role==='admin')await loadAdmin()}catch(err){toast(err.message)}}

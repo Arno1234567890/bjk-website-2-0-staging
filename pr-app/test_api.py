@@ -71,6 +71,22 @@ class PortalTest(unittest.TestCase):
         r=self.req('post','/api/import/commit',json={'rows':r.get_json()['rows'],'label':'Eerste import','source':'acties.csv'})
         self.assertEqual(r.status_code,200,r.get_json())
         self.assertEqual(r.get_json()['count'],1)
+        # Re-importing the same preview must never insert duplicate actions.
+        self.assertEqual(self.req('post','/api/import/commit',json={
+            'rows':self.req('post','/api/import/preview',
+                data={'file':(io.BytesIO(import_csv.encode()),'acties.csv')},
+                content_type='multipart/form-data').get_json()['rows'],
+            'label':'Dubbele import','source':'acties.csv'}).status_code,400)
+        # A forged preview without issues cannot bypass server-side duplicate checks.
+        forged={'title':'Bijgewerkt','group_name':'Website','workgroup_id':gr,
+                'status':'planned','progress':0,'issues':[]}
+        self.assertEqual(self.req('post','/api/import/commit',json={
+            'rows':[forged],'label':'Vervalste import','source':'acties.csv'}).status_code,400)
+        # Invalid group membership must be rejected even when the preview claims no issues.
+        forged['title']='Nieuwe ongeautoriseerde import'
+        forged['group_name']='Onbekende werkgroep'
+        self.assertEqual(self.req('post','/api/import/commit',json={
+            'rows':[forged],'label':'Verkeerde werkgroep','source':'acties.csv'}).status_code,400)
         self.assertEqual(self.req('get','/api/tasks').status_code,200)
         self.assertEqual(self.req('get','/api/export').status_code,200)
         self.assertEqual(self.req('get','/api/audit').status_code,200)
@@ -80,6 +96,17 @@ class PortalTest(unittest.TestCase):
         self.assertEqual(self.req('get','/api/tasks').status_code,200)
         self.assertEqual(self.req('get','/api/users').status_code,403)
         self.assertEqual(self.req('get','/api/backup.zip').status_code,403)
+        # A PR member can change their own password; all existing sessions expire.
+        self.assertEqual(self.req('post','/api/password/change',json={
+            'current_password':'not-the-password','new_password':'AnotherSafePassword3!'}).status_code,403)
+        self.assertEqual(self.req('post','/api/password/change',json={
+            'current_password':'StrongSafePassword2!','new_password':'AnotherSafePassword3!'}).status_code,200)
+        self.assertEqual(self.req('get','/api/tasks').status_code,401)
+        self.assertEqual(self.req('post','/api/login',json={
+            'email':'member@example.org','password':'StrongSafePassword2!'}).status_code,401)
+        self.assertEqual(self.req('post','/api/login',json={
+            'email':'member@example.org','password':'AnotherSafePassword3!'}).status_code,200)
+        self.assertEqual(self.req('get','/api/tasks').status_code,200)
 
 if __name__=='__main__':
     unittest.main()

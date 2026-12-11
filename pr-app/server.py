@@ -261,6 +261,27 @@ def mfa_verify():
             changes(g.user['id'],'user',g.user['id'],'mfa_enrolled')
     return jsonify(ok=True)
 
+@app.post('/api/password/change')
+@auth
+@limiter.limit('8 per hour')
+def change_password():
+    data=request.get_json(silent=True) or {}
+    current=data.get('current_password')
+    new=data.get('new_password')
+    if not isinstance(current,str) or not good_pw(new) or current==new:
+        return fail('Controleer je huidige en nieuwe wachtwoord (minimaal 12 tekens).')
+    with db().transaction():
+        account=q('SELECT password_hash FROM users WHERE id=%s FOR UPDATE',(g.user['id'],),one=True)
+        if not account or not check_password_hash(account['password_hash'],current):
+            return fail('Huidig wachtwoord onjuist',403)
+        q('UPDATE users SET password_hash=%s,failed=0,locked_until=NULL WHERE id=%s',
+          (generate_password_hash(new,method='scrypt'),g.user['id']))
+        q('DELETE FROM sessions WHERE user_id=%s',(g.user['id'],))
+        changes(g.user['id'],'user',g.user['id'],'password_changed')
+    response=jsonify(ok=True,message='Wachtwoord gewijzigd. Log opnieuw in.')
+    response.delete_cookie(COOKIE,secure=PRODUCTION,httponly=True,samesite='Strict',path='/')
+    return response
+
 @app.get('/api/groups')
 @auth
 def groups():
@@ -313,7 +334,9 @@ def edit_user(uid):
         if not before:
             return fail('Gebruiker ontbreekt',404)
         q('UPDATE users SET role=%s,active=%s WHERE id=%s',(role,active,str(uid)))
-        if not active:
+        # Revoke existing sessions whenever the role or account state changes.
+        # This prevents a member's MFA-exempt session from being reused as an admin.
+        if before['role']!=role or before['active']!=active:
             q('DELETE FROM sessions WHERE user_id=%s',(str(uid),))
         changes(g.user['id'],'user',str(uid),'permissions',before,{'role':role,'active':active})
     return jsonify(ok=True)
@@ -629,23 +652,40 @@ def import_preview():
     b=file.read(700001)
     if len(b)>700000:
         return fail('Importbestand maximaal 700 KB',413)
-    content=b.decode('utf-8-sig')
-    if file.filename.lower().endswith('.json'):
-        records=json.loads(content)
-    else:
-        reader=csv.DictReader(io.StringIO(content),delimiter=';' if ';' in content.split('\n')[0] else ',')
-        records=list(reader)
-    if not isinstance(records,list) or len(records)>1500:
-        return fail('Import bevat te veel regels')
-    workgroups=q('SELECT id,name FROM workgroups')
+    try:
+        content=b.decode('utf-8-sig')
+        if not file.filename or not file.filename.lower().endswith(('.csv','.json')):
+            return fail('Gebruik een CSV- of JSON-bestand')
+        if file.filename.lower().endswith('.json'):
+            records=json.loads(content)
+        else:
+            reader=csv.DictReader(io.StringIO(content),delimiter=';' if ';' in content.split('\\n')[0] else ',')
+            records=list(reader)
+    except (UnicodeDecodeError,json.JSONDecodeError,csv.Error):
+        return fail('Importbestand is ongeldig of niet UTF-8')
+    if not isinstance(records,list) or len(records)>1500 or any(not isinstance(rec,dict) for rec in records):
+        return fail('Import bevat ongeldige regels')
+    workgroups=q('SELECT id,name FROM workgroups WHERE active')
     previous=q('SELECT lower(title) title,source_id FROM tasks WHERE archived_at IS NULL')
+    seen_titles={x['title'] for x in previous}
+    seen_ids={x['source_id'] for x in previous if x['source_id']}
     cleaned=[]
     for i,rec in enumerate(records):
-        x=normal_import(rec,workgroups,txt(file.filename,180),i+2)
-        if x['title'].lower() in [y['title'] for y in previous] or x['source_id'] and any(y['source_id']==x['source_id'] for y in previous):
-            x['issues'].append('Mogelijke dubbeling')
-        cleaned.append(x)
-    return jsonify(rows=cleaned,ready=sum(not x['issues'] for x in cleaned),issues=sum(bool(x['issues']) for x in cleaned))
+        try:
+            item=normal_import(rec,workgroups,txt(file.filename,180),i+2)
+        except (ValueError,TypeError):
+            return fail('Import bevat een ongeldige voortgang of veldwaarde op regel '+str(i+2))
+        source_key=item['source_id']
+        title_key=item['title'].casefold()
+        if title_key in seen_titles or (source_key and source_key in seen_ids):
+            item['issues'].append('Mogelijke dubbeling (bestaande actie of binnen dit bestand)')
+        if title_key:
+            seen_titles.add(title_key)
+        if source_key:
+            seen_ids.add(source_key)
+        cleaned.append(item)
+    return jsonify(rows=cleaned,ready=sum(not x['issues'] for x in cleaned),
+                   issues=sum(bool(x['issues']) for x in cleaned))
 
 @app.post('/api/import/commit')
 @admin
@@ -654,21 +694,51 @@ def import_commit():
     rows=data.get('rows',[])
     label=txt(data.get('label'),150)
     source=txt(data.get('source'),180)
-    if not label or not isinstance(rows,list) or not rows or len(rows)>1500:
+    if not label or not source or not isinstance(rows,list) or not rows or len(rows)>1500:
         return fail('Importgegevens ongeldig')
     identifier=ident()
     n=0
-    with db().transaction():
-        q('INSERT INTO imports(id,title,source,created_by) VALUES(%s,%s,%s,%s)',
-          (identifier,label,source,g.user['id']))
-        for rec in rows:
-            if rec.get('issues'):
-                continue
-            t=validate_task({**rec,'validation':'needs_review'})
-            insert_task(t,g.user['id'],identifier,txt(rec.get('source_id'),80),source)
-            n+=1
-        changes(g.user['id'],'import',identifier,'commit',after={'count':n,'source':source})
-    return jsonify(id=identifier,count=n)
+    skipped=0
+    try:
+        with db().transaction():
+            q('LOCK TABLE tasks IN SHARE ROW EXCLUSIVE MODE')
+            workgroups=q('SELECT id,name FROM workgroups WHERE active')
+            group_names={str(g['id']):g['name'].casefold() for g in workgroups}
+            previous=q('SELECT lower(title) title,source_id FROM tasks WHERE archived_at IS NULL')
+            seen_titles={x['title'] for x in previous}
+            seen_ids={x['source_id'] for x in previous if x['source_id']}
+            accepted=[]
+            for rec in rows:
+                if not isinstance(rec,dict):
+                    raise ValueError('Import bevat geen geldige acties')
+                if rec.get('issues'):
+                    skipped+=1
+                    continue
+                workgroup=txt(rec.get('workgroup_id'),50)
+                group_name=txt(rec.get('group_name'),100).casefold()
+                if not workgroup or group_names.get(workgroup)!=group_name:
+                    raise ValueError('Werkgroep komt niet overeen met de gecontroleerde import')
+                task=validate_task({**rec,'validation':'needs_review'})
+                key=task['title'].casefold()
+                source_id=txt(rec.get('source_id'),80)
+                if key in seen_titles or (source_id and source_id in seen_ids):
+                    skipped+=1
+                    continue
+                seen_titles.add(key)
+                if source_id:
+                    seen_ids.add(source_id)
+                accepted.append((task,source_id))
+            if not accepted:
+                raise ValueError('Geen nieuwe, geldige acties om te importeren')
+            q('INSERT INTO imports(id,title,source,created_by) VALUES(%s,%s,%s,%s)',
+              (identifier,label,source,g.user['id']))
+            for task,source_id in accepted:
+                insert_task(task,g.user['id'],identifier,source_id,source)
+                n+=1
+            changes(g.user['id'],'import',identifier,'commit',after={'count':n,'skipped':skipped,'source':source})
+    except (ValueError,TypeError) as err:
+        return fail(str(err))
+    return jsonify(id=identifier,count=n,skipped=skipped)
 
 @app.get('/api/imports')
 @admin
@@ -679,10 +749,19 @@ def imports():
 @admin
 def rollback_import(imp):
     with db().transaction():
+        record=q('SELECT rolled_back_at FROM imports WHERE id=%s FOR UPDATE',(str(imp),),one=True)
+        if not record:
+            return fail('Import ontbreekt',404)
+        if record['rolled_back_at']:
+            return fail('Import is al teruggedraaid',409)
         changed=q("""SELECT count(*) AS n FROM tasks WHERE import_id=%s AND
-        (version>1 OR EXISTS(SELECT 1 FROM comments WHERE task_id=tasks.id) OR EXISTS(SELECT 1 FROM files WHERE task_id=tasks.id))""",(str(imp),),one=True)['n']
+        (version>1 OR EXISTS(SELECT 1 FROM comments WHERE task_id=tasks.id)
+        OR EXISTS(SELECT 1 FROM files WHERE task_id=tasks.id)
+        OR EXISTS(SELECT 1 FROM dependencies d WHERE d.predecessor=tasks.id
+                  AND d.task_id NOT IN (SELECT id FROM tasks WHERE import_id=%s)))""",
+                  (str(imp),str(imp)),one=True)['n']
         if changed:
-            return fail('Import bevat gewijzigde acties; terugdraaien geblokkeerd',409)
+            return fail('Import heeft wijzigingen, bijlagen of afhankelijkheden; terugdraaien geblokkeerd',409)
         q('DELETE FROM tasks WHERE import_id=%s',(str(imp),))
         q('UPDATE imports SET rolled_back_at=now() WHERE id=%s',(str(imp),))
         changes(g.user['id'],'import',str(imp),'rollback')

@@ -28,3 +28,9 @@ De database wordt automatisch voorzien van de tabellen in schema.sql. De broncod
 
 ## Import
 De beheerpagina accepteert CSV (UTF-8; komma of puntkomma) en JSON-arrays. Gevraagde kolommen: title, group (exacte werkgroepnaam), owner, start_date (YYYY-MM-DD), end_date, status, priority, progress, source_id. Eerst preview met ontbrekende werkgroepen of dubbelingen, daarna bevestigen. Alle imports krijgen de status **needs_review**. De websiteprojectplanning 2026-27 blijft apart van het PR-beleidsplan.
+
+## Accountbeheer en importveiligheid
+- Iedere ingelogde gebruiker kan via **Wachtwoord wijzigen** het eigen wachtwoord aanpassen. Daarna zijn alle bestaande sessies ingetrokken; beheerders verifiëren opnieuw via authenticator.
+- Wijzigingen in gebruikersrollen trekken lopende sessies in, zodat een lid niet ongemerkt als beheerder ingelogd blijft.
+- Een import wordt bij definitief opslaan opnieuw server-side gecontroleerd op bestaande titels, bron-ID's, herhaalde regels en bestaande werkgroepen; dit voorkomt dubbelingen bij verouderde of aangepaste previews.
+- Een import kan niet worden teruggedraaid als andere acties afhankelijk zijn van de geïmporteerde acties.
