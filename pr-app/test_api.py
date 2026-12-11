@@ -1,6 +1,7 @@
 import os
 import io
 import unittest
+import pyotp
 os.environ['NODE_ENV']='development'
 os.environ['PUBLIC_HOSTNAME']='localhost'
 os.environ['SETUP_SECRET']='setup-secret-for-ci-only-not-production-123456'
@@ -25,6 +26,13 @@ class PortalTest(unittest.TestCase):
         self.assertEqual(self.req('post','/api/login',json={'email':'admin@example.org','password':'wrong'}).status_code,401)
         r=self.req('post','/api/login',json={'email':'admin@example.org','password':'StrongSafePassword1!'})
         self.assertEqual(r.status_code,200,r.get_json())
+        self.assertEqual(self.req('get','/api/tasks').status_code,428)
+        setup=self.req('get','/api/mfa/setup')
+        self.assertEqual(setup.status_code,200,setup.get_json())
+        otp=pyotp.TOTP(setup.get_json()['secret']).now()
+        verified=self.req('post','/api/mfa/verify',json={'code':otp})
+        self.assertEqual(verified.status_code,200,verified.get_json())
+        self.assertEqual(self.req('post','/api/mfa/verify',json={'code':otp}).status_code,401)
         groups=self.req('get','/api/groups').get_json()['groups']
         self.assertEqual(len(groups),1)
         gr=groups[0]['id']
@@ -68,6 +76,10 @@ class PortalTest(unittest.TestCase):
         self.assertEqual(self.req('get','/api/audit').status_code,200)
         self.assertEqual(self.req('post','/api/logout').status_code,200)
         self.assertEqual(self.req('get','/api/tasks').status_code,401)
+        self.assertEqual(self.req('post','/api/login',json={'email':'member@example.org','password':'StrongSafePassword2!'}).status_code,200)
+        self.assertEqual(self.req('get','/api/tasks').status_code,200)
+        self.assertEqual(self.req('get','/api/users').status_code,403)
+        self.assertEqual(self.req('get','/api/backup.zip').status_code,403)
 
 if __name__=='__main__':
     unittest.main()

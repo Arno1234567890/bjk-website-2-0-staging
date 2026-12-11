@@ -7,6 +7,7 @@ import uuid
 import base64
 import hashlib
 import secrets
+import pyotp
 from datetime import datetime, date, timedelta, timezone
 from functools import wraps
 from pathlib import Path
@@ -123,11 +124,13 @@ def auth(fn):
         token = request.cookies.get(COOKIE, '')
         if len(token) < 20:
             return fail('Log eerst in', 401)
-        user = q('SELECT u.id,u.email,u.name,u.role,u.active FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=%s AND s.expires_at>now()',
+        user = q('SELECT u.id,u.email,u.name,u.role,u.active,(u.mfa_secret IS NOT NULL) AS mfa_enrolled,s.mfa_ok FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=%s AND s.expires_at>now()',
                  (digest(token),), one=True)
         if not user or not user['active']:
             return fail('Sessie verlopen', 401)
         g.user = user
+        if user['role'] == 'admin' and not user['mfa_ok'] and request.endpoint not in ('me', 'logout', 'mfa_setup', 'mfa_verify'):
+            return fail('Tweestapsverificatie vereist voordat je het beheer kunt openen', 428)
         return fn(*args, **kwargs)
     return wrapped
 
@@ -194,8 +197,8 @@ def login():
         return fail('Inloggen mislukt of account tijdelijk geblokkeerd', 401)
     q('UPDATE users SET failed=0,locked_until=NULL WHERE id=%s', (user['id'],))
     token = secrets.token_urlsafe(32)
-    q("INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(%s,%s,now()+interval '7 days')", (digest(token), user['id']))
-    response = jsonify(ok=True, user={'name': user['name'], 'role': user['role'], 'email': user['email']})
+    q("INSERT INTO sessions(token_hash,user_id,expires_at,mfa_ok) VALUES(%s,%s,now()+interval '7 days',%s)", (digest(token), user['id'],user['role'] != 'admin'))
+    response = jsonify(ok=True, mfa_required=user['role']=='admin', user={'name': user['name'], 'role': user['role'], 'email': user['email']})
     response.set_cookie(COOKIE, token, max_age=7*86400, secure=PRODUCTION, httponly=True, samesite='Strict', path='/')
     return response
 
@@ -211,7 +214,50 @@ def logout():
 @app.get('/api/me')
 @auth
 def me():
-    return jsonify(user=g.user)
+    return jsonify(user=g.user, needs_mfa=g.user['role']=='admin' and not g.user['mfa_ok'])
+
+@app.get('/api/mfa/setup')
+@auth
+def mfa_setup():
+    if g.user['role'] != 'admin':
+        return fail('Alleen beheerders', 403)
+    with db().transaction():
+        q('UPDATE users SET mfa_pending_secret=%s WHERE id=%s AND mfa_secret IS NULL AND mfa_pending_secret IS NULL',
+          (pyotp.random_base32(),g.user['id']))
+        user=q('SELECT mfa_secret,mfa_pending_secret,email FROM users WHERE id=%s',(g.user['id'],),one=True)
+        if user['mfa_secret']:
+            return fail('Authenticator is al gekoppeld',409)
+        seed=user['mfa_pending_secret']
+    return jsonify(secret=seed,uri=pyotp.TOTP(seed).provisioning_uri(name=user['email'],issuer_name='BJK PR'))
+
+@app.post('/api/mfa/verify')
+@auth
+@limiter.limit('8 per 15 minutes')
+def mfa_verify():
+    code=txt((request.get_json(silent=True) or {}).get('code'),12)
+    if len(code)!=6 or not code.isascii() or not code.isdecimal():
+        return fail('Voer een zescijferige code in',400)
+    with db().transaction():
+        user=q('SELECT mfa_secret,mfa_pending_secret,mfa_last_step FROM users WHERE id=%s FOR UPDATE',(g.user['id'],),one=True)
+        if not user or g.user['role']!='admin':
+            return fail('Alleen beheerders',403)
+        enrolled=bool(user['mfa_secret'])
+        secret=user['mfa_secret'] or user['mfa_pending_secret']
+        if not secret:
+            return fail('Koppel eerst een authenticator-app',409)
+        totp=pyotp.TOTP(secret)
+        current=int(datetime.now(timezone.utc).timestamp()//30)
+        matched=next((step for step in (current-1,current,current+1)
+                      if hmac.compare_digest(totp.at(step*30),code)),None)
+        if matched is None or (user['mfa_last_step'] is not None and matched<=user['mfa_last_step']):
+            return fail('Code onjuist, verlopen of al gebruikt',401)
+        q('UPDATE users SET mfa_secret=%s,mfa_pending_secret=NULL,mfa_last_step=%s WHERE id=%s',
+          (secret,matched,g.user['id']))
+        q('UPDATE sessions SET mfa_ok=TRUE WHERE token_hash=%s AND user_id=%s',
+          (digest(request.cookies.get(COOKIE,'')),g.user['id']))
+        if not enrolled:
+            changes(g.user['id'],'user',g.user['id'],'mfa_enrolled')
+    return jsonify(ok=True)
 
 @app.get('/api/groups')
 @auth

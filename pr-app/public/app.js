@@ -10,9 +10,62 @@ const plusDays=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x};
 const today=()=>iso(new Date());
 function toast(message){const t=byId('toast');t.textContent=message;t.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.add('hidden'),4200)}
 async function api(url,options={}){let init={credentials:'same-origin',...options};if(init.body&&!(init.body instanceof FormData)){init.headers={'Content-Type':'application/json',...(init.headers||{})};init.body=JSON.stringify(init.body)}const response=await fetch(url,init);let result;try{result=await response.json()}catch{result={error:'Ongeldig antwoord van de server'}}if(!response.ok){let e=new Error(result.error||'Serverfout ('+response.status+')');e.status=response.status;throw e}return result}
-function setAuthMode(mode){state.mode=mode;const isSetup=mode==='setup',isInvite=mode==='invite';byId('authTitle').textContent=isSetup?'Beheerder activeren':isInvite?'Uitnodiging accepteren':'Inloggen';byId('authIntro').textContent=isSetup?'Beveiligde eerste inrichting van het PR-portaal.':isInvite?'Maak een persoonlijk account met je uitnodigingslink.':'Alleen voor uitgenodigde PR-leden van BJK.';byId('secretField').classList.toggle('hidden',!isSetup);byId('nameField').classList.toggle('hidden',!isSetup&&!isInvite);byId('authSubmit').textContent=isSetup?'Activeer beheeraccount':isInvite?'Account aanmaken':'Inloggen';byId('authPassword').setAttribute('autocomplete',isSetup||isInvite?'new-password':'current-password');byId('authError').textContent=''}
-async function initialize(){try{const url=new URL(location.href),invite=url.searchParams.get('invite');if(invite){setAuthMode('invite');const details=await api('/api/invite-details?token='+encodeURIComponent(invite));byId('authEmail').value=details.email;byId('authEmail').readOnly=true;return}const me=await api('/api/me');state.user=me.user;await showApp()}catch(err){const setup=await api('/api/setup-state').catch(()=>null);setAuthMode(setup?.needs_setup?'setup':'login');if(!setup)byId('authError').textContent='Er is nog geen verbinding met de database.'}}
-byId('authForm').addEventListener('submit',async e=>{e.preventDefault();byId('authError').textContent='';let mode=state.mode,base={email:byId('authEmail').value,password:byId('authPassword').value};let url='/api/login';if(mode==='setup'){url='/api/setup';base.name=byId('authName').value;base.secret=byId('setupSecret').value}if(mode==='invite'){url='/api/accept-invite';base.name=byId('authName').value;base.token=new URL(location.href).searchParams.get('invite')}try{await api(url,{method:'POST',body:base});if(mode==='login'){state.user=(await api('/api/me')).user;await showApp()}else{history.replaceState(null,'','/');byId('authPassword').value='';byId('setupSecret').value='';byId('authEmail').readOnly=false;setAuthMode('login');toast(mode==='setup'?'Beheerder aangemaakt. Log nu in.':'Account aangemaakt. Log nu in.') }}catch(err){byId('authError').textContent=err.message}});
+function setAuthMode(mode){
+ state.mode=mode;const isSetup=mode==='setup',isInvite=mode==='invite',isMfa=mode==='mfa';
+ byId('authTitle').textContent=isMfa?'Tweestapsverificatie':isSetup?'Beheerder activeren':isInvite?'Uitnodiging accepteren':'Inloggen';
+ byId('authIntro').textContent=isMfa?'Gebruik de zescijferige code uit je authenticator-app.':isSetup?'Beveiligde eerste inrichting van het PR-portaal.':isInvite?'Maak een persoonlijk account met je uitnodigingslink.':'Alleen voor uitgenodigde PR-leden van BJK.';
+ byId('secretField').classList.toggle('hidden',!isSetup);byId('nameField').classList.toggle('hidden',!isSetup&&!isInvite);
+ byId('emailField').classList.toggle('hidden',isMfa);byId('passwordField').classList.toggle('hidden',isMfa);
+ byId('mfaField').classList.toggle('hidden',!isMfa);byId('mfaSetupInfo').classList.add('hidden');
+ byId('authEmail').required=!isMfa;byId('authPassword').required=!isMfa;byId('authCode').required=isMfa;
+ byId('authSubmit').textContent=isMfa?'Verifieer beveiligingscode':isSetup?'Activeer beheeraccount':isInvite?'Account aanmaken':'Inloggen';
+ byId('authPassword').setAttribute('autocomplete',isSetup||isInvite?'new-password':'current-password');byId('authError').textContent='';
+}
+async function mfaPrompt(enrolled){
+ setAuthMode('mfa');
+ if(!enrolled){
+  try{
+   const info=await api('/api/mfa/setup');
+   byId('mfaSetupInfo').classList.remove('hidden');
+   byId('mfaSetupInfo').textContent='Koppel een authenticator-app (bijvoorbeeld Google Authenticator of Microsoft Authenticator). Kies Handmatig account toevoegen en voer deze geheime sleutel in: '+info.secret+'. Bevestig daarna hieronder de zescijferige code. Deel deze sleutel met niemand.';
+  }catch(err){byId('authError').textContent=err.message}
+ }
+ byId('authCode').value='';byId('authCode').focus();
+}
+async function initialize(){
+ try{
+  const url=new URL(location.href),invite=url.searchParams.get('invite');
+  if(invite){setAuthMode('invite');const details=await api('/api/invite-details?token='+encodeURIComponent(invite));byId('authEmail').value=details.email;byId('authEmail').readOnly=true;return}
+  const me=await api('/api/me');state.user=me.user;
+  if(me.needs_mfa)await mfaPrompt(me.user.mfa_enrolled);else await showApp();
+ }catch(err){
+  const setup=await api('/api/setup-state').catch(()=>null);
+  setAuthMode(setup?.needs_setup?'setup':'login');
+  if(!setup)byId('authError').textContent='Er is nog geen verbinding met de database.';
+ }
+}
+byId('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();byId('authError').textContent='';const mode=state.mode;
+ if(mode==='mfa'){
+  try{await api('/api/mfa/verify',{method:'POST',body:{code:byId('authCode').value}});const me=await api('/api/me');state.user=me.user;await showApp()}
+  catch(err){byId('authError').textContent=err.message}
+  return;
+ }
+ let base={email:byId('authEmail').value,password:byId('authPassword').value},url='/api/login';
+ if(mode==='setup'){url='/api/setup';base.name=byId('authName').value;base.secret=byId('setupSecret').value}
+ if(mode==='invite'){url='/api/accept-invite';base.name=byId('authName').value;base.token=new URL(location.href).searchParams.get('invite')}
+ try{
+  await api(url,{method:'POST',body:base});
+  if(mode==='login'){
+   const me=await api('/api/me');state.user=me.user;
+   if(me.needs_mfa)await mfaPrompt(me.user.mfa_enrolled);else await showApp();
+  }else{
+   history.replaceState(null,'','/');byId('authPassword').value='';byId('setupSecret').value='';
+   byId('authEmail').readOnly=false;setAuthMode('login');
+   toast(mode==='setup'?'Beheerder aangemaakt. Log in en koppel je authenticator.':'Account aangemaakt. Log nu in.');
+  }
+ }catch(err){byId('authError').textContent=err.message}
+});
 async function showApp(){byId('auth').classList.add('hidden');byId('app').classList.remove('hidden');byId('accountName').textContent=state.user.name;byId('accountRole').textContent=state.user.role==='admin'?'Portaalbeheerder':'PR-lid';document.querySelectorAll('.admin-only').forEach(e=>e.classList.toggle('hidden',state.user.role!=='admin'));await loadAll();setTab('timeline')}
 byId('logout').onclick=async()=>{try{await api('/api/logout',{method:'POST'})}catch{}location.reload()};
 byId('refresh').onclick=()=>loadAll();

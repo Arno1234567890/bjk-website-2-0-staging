@@ -63,3 +63,9 @@ CREATE TABLE IF NOT EXISTS changes (
  entity text NOT NULL,entity_id text NOT NULL,operation text NOT NULL,
  before_data jsonb,after_data jsonb
 );
+
+-- Existing-database MFA migration (safe on repeated deploys).
+ALTER TABLE users ADD COLUMN IF NOT EXISTS mfa_secret text;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS mfa_pending_secret text;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS mfa_last_step bigint;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS mfa_ok boolean NOT NULL DEFAULT false;
