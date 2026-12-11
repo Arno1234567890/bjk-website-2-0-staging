@@ -651,6 +651,39 @@ def export_all():
     response.headers['Content-Disposition']='attachment; filename="bjk-pr-data-export.json"'
     return response
 
+
+@app.get('/api/backup.zip')
+@admin
+def complete_backup():
+    """Manual owner-held snapshot. Does not replace managed scheduled PostgreSQL backups."""
+    import zipfile
+    output=io.BytesIO()
+    with zipfile.ZipFile(output,'w',compression=zipfile.ZIP_DEFLATED) as z:
+        content={}
+        for table in ('workgroups','tasks','dependencies','comments','decisions','imports','users','invites','changes'):
+            if table=='users':
+                rows=q('SELECT id,email,name,role,active,created_at FROM users')
+            elif table=='invites':
+                rows=q('SELECT id,email,role,expires_at,used_at,revoked_at,created_at FROM invites')
+            else:
+                rows=q('SELECT * FROM '+table)
+            content[table]=rows
+        content['exported_at']=datetime.now(timezone.utc)
+        z.writestr('metadata.json',app.json.dumps(content,indent=2))
+        attachments=q('SELECT id,task_id,filename,mime,size,content FROM files')
+        manifest=[]
+        for f in attachments:
+            filename=str(f['id'])+'_'+f['filename']
+            z.writestr('attachments/'+filename,bytes(f['content']))
+            manifest.append({'id':str(f['id']),'task_id':str(f['task_id']),'filename':f['filename'],
+                             'mime':f['mime'],'size':f['size'],'archive_path':'attachments/'+filename})
+        z.writestr('attachments-manifest.json',app.json.dumps(manifest,indent=2))
+    response=make_response(output.getvalue())
+    response.headers['Content-Type']='application/zip'
+    response.headers['Content-Disposition']='attachment; filename="bjk-pr-portal-full-backup.zip"'
+    response.headers['Cache-Control']='no-store'
+    return response
+
 @app.get('/api/export-files')
 @admin
 def export_files():
